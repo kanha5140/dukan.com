@@ -340,6 +340,7 @@
             top: 0;
             bottom: 0;
             width: min(320px, 86vw);
+            height: 100vh;
             height: 100dvh;
             background: var(--card);
             border-right: 1px solid var(--border2);
@@ -349,6 +350,7 @@
             display: flex;
             flex-direction: column;
             box-shadow: var(--shadow);
+            overflow: hidden;
         }
 
         .menu-drawer.open { transform: translateX(0) }
@@ -359,11 +361,14 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            flex-shrink: 0;
         }
 
         .menu-body {
             flex: 1;
+            min-height: 0;
             overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
             padding: 18px;
             display: flex;
             flex-direction: column;
@@ -465,6 +470,7 @@
             font-size: .74rem;
             color: var(--muted);
             background: var(--surface);
+            flex-shrink: 0;
         }
 
         /* ── TOAST ── */
@@ -1721,6 +1727,7 @@
             top: 0;
             bottom: 0;
             width: min(410px, 100vw);
+            height: 100vh;
             height: 100dvh;
             background: var(--card);
             z-index: 301;
@@ -1729,6 +1736,7 @@
             display: flex;
             flex-direction: column;
             border-left: 1px solid var(--border2);
+            overflow: hidden;
         }
 
         .cart-drawer.open { transform: translateX(0) }
@@ -1740,6 +1748,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
+            flex-shrink: 0;
         }
 
         .cart-head h3 { font-family: 'Playfair Display', Georgia, serif; font-size: 1.22rem }
@@ -1795,9 +1804,12 @@
         }
 
         .cart-items {
-            flex: 1;
+            flex: 1 1 auto;
+            min-height: 0;
             overflow-y: auto;
-            padding: 12px 14px;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior: contain;
+            padding: 12px 14px 18px;
             display: flex;
             flex-direction: column;
             gap: 12px;
@@ -1811,6 +1823,7 @@
             border: 1px solid var(--border2);
             border-radius: 14px;
             overflow: hidden;
+            flex-shrink: 0;
         }
 
         .cart-shop-group.is-current {
@@ -1974,20 +1987,23 @@
         }
 
         .cart-foot {
-            padding: 14px 16px calc(14px + var(--safe-b));
+            padding: 12px 16px calc(12px + var(--safe-b));
             border-top: 1px solid var(--border);
             background: var(--surface);
             flex-shrink: 0;
+            max-height: 45dvh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
-        .cart-delivery-fields { display: flex; flex-direction: column; gap: 7px; margin-bottom: 11px }
+        .cart-delivery-fields { display: flex; flex-direction: column; gap: 7px; margin-bottom: 10px }
 
         .cart-delivery-fields input {
             width: 100%;
             background: var(--card);
             border: 1px solid var(--border2);
             border-radius: 10px;
-            padding: 9px 12px;
+            padding: 8px 12px;
             color: var(--text);
             font-family: 'Syne', sans-serif;
             font-size: .84rem;
@@ -2007,7 +2023,7 @@
             padding: 7px 10px;
             font-size: .72rem;
             color: var(--text2);
-            margin-bottom: 10px;
+            margin-bottom: 9px;
         }
 
         .cart-gps-pill.searching {
@@ -2034,12 +2050,12 @@
 
         .cart-clear-all-btn {
             width: 100%;
-            margin-top: 10px;
+            margin-top: 9px;
             background: transparent;
             border: 1px solid rgba(217, 100, 100, .35);
             color: var(--red);
             border-radius: 20px;
-            padding: 8px 12px;
+            padding: 7px 12px;
             font-family: 'Syne', sans-serif;
             font-size: .74rem;
             font-weight: 600;
@@ -2538,6 +2554,7 @@
         const PROD_CACHE_PREFIX = "dukan_cache_prod_v2_";
         const CARTS_STORAGE_KEY = "dukan_carts_v2";
         const BUYER_STORAGE_KEY = "dukan_buyer_v1";
+        const MAX_AUTO_SEND_ACCURACY_M = 100;
 
         let allShops = [], allProducts = [], currentCategory = "all", currentView = "grid";
         let currentShop = null, currentModalProduct = null, carts = {}, wishlist = [];
@@ -2988,25 +3005,32 @@
             document.getElementById("locStatusText").innerHTML = html + (showClear ? ` <button onclick="clearLocationFilter()">Show All</button>` : "");
         }
 
+        function hasExactGeo(g = userGeo) {
+            if (!g || g.lat == null || g.lng == null) return false;
+            if (g.manualPin) return true;
+            return !g.approx && g.accuracy != null && g.accuracy <= MAX_AUTO_SEND_ACCURACY_M;
+        }
+
         function updateCartGpsBadge() {
             const pill = document.getElementById("cartGpsPill");
             const txt = document.getElementById("cartGpsText");
             if (!pill || !txt) return;
 
-            if (userGeo.lat && userGeo.lng && !userGeo.approx) {
+            if (userGeo.manualPin && userGeo.lat && userGeo.lng) {
                 pill.classList.remove("searching");
-                if (userGeo.manualPin) {
-                    txt.textContent = `📌 Exact pin locked (${userGeo.lat.toFixed(6)}, ${userGeo.lng.toFixed(6)})`;
-                } else {
-                    const acc = userGeo.accuracy != null ? `±${Math.round(userGeo.accuracy)} m` : "GPS";
-                    txt.textContent = `📡 Exact GPS locked (${acc}) — auto-attached`;
-                }
-            } else if (userGeo.lat && userGeo.lng && userGeo.approx) {
+                txt.textContent = `📌 Exact pin locked (${userGeo.lat.toFixed(6)}, ${userGeo.lng.toFixed(6)})`;
+            } else if (hasExactGeo()) {
+                pill.classList.remove("searching");
+                txt.textContent = `📡 Exact GPS locked (±${Math.round(userGeo.accuracy)} m) — auto-attached`;
+            } else if (userGeo.lat && userGeo.lng && !userGeo.approx && userGeo.accuracy != null) {
                 pill.classList.add("searching");
-                txt.textContent = `⚠️ Approx IP location — waiting for GPS`;
+                txt.textContent = `⚠️ Weak GPS (±${Math.round(userGeo.accuracy)} m) — tap "Adjust pin"`;
+            } else if (userGeo.approx) {
+                pill.classList.add("searching");
+                txt.textContent = `⚠️ Coarse IP location — tap "Adjust pin" for door`;
             } else {
                 pill.classList.add("searching");
-                txt.textContent = `📡 Locking exact GPS delivery point...`;
+                txt.textContent = `📡 Waiting for exact GPS (≤100 m)...`;
             }
         }
 
@@ -3034,12 +3058,12 @@
                 const city = data.city || "", state = data.region || "";
                 const lat = parseFloat(data.latitude) || null, lng = parseFloat(data.longitude) || null;
                 const label = [city, state].filter(Boolean).join(", ");
-                if (label && (!userGeo.lat || userGeo.approx)) {
+                if (label && !userGeo.lat) {
                     userGeo = {
                         ...userGeo,
                         lat, lng, accuracy: null,
                         city, district: "", state, postcode: "",
-                        label, fullAddress: label,
+                        label, fullAddress: "",
                         approx: true, manualPin: false, updatedAt: Date.now()
                     };
                     applyDetectedLocation();
@@ -3059,7 +3083,7 @@
             if (userGeo.manualPin) {
                 detail = " (exact pin)";
             } else if (userGeo.approx) {
-                detail = " (approx. IP — waiting for GPS)";
+                detail = " (approx. IP — for store list only)";
             } else if (userGeo.accuracy != null) {
                 detail = ` (GPS ±${Math.round(userGeo.accuracy)} m)`;
             }
@@ -3098,7 +3122,6 @@
             }
         }
 
-        // Starts continuous high-accuracy GPS tracking automatically
         function startAutoPrecisionTracking(userTriggered = false) {
             if (!navigator.geolocation) {
                 detectByIP().then(ok => {
@@ -3116,23 +3139,20 @@
             stopGeoWatch();
             const btn = document.getElementById("locateBtn");
             btn.classList.add("locating");
-            if (!userGeo.lat) setLocStatus("Locking onto your exact GPS delivery location...", true, false);
+            if (!hasExactGeo()) setLocStatus("Locking onto your exact GPS location...", true, false);
             updateCartGpsBadge();
 
-            let firstFixHandled = false;
+            let firstExactToast = false;
 
             geoWatchId = navigator.geolocation.watchPosition(
                 async (pos) => {
                     btn.classList.remove("locating");
                     const { latitude: lat, longitude: lng, accuracy } = pos.coords;
 
-                    // Keep customer's manual pin unless they explicitly tapped Refresh
-                    if (userGeo.manualPin && !userTriggered && Date.now() - userGeo.updatedAt < 600000) return;
+                    if (userGeo.manualPin && !userTriggered) return;
 
-                    // Always accept a fresh non-approx fix if it is better (smaller accuracy radius)
-                    // or if the previous fix is stale (> 2 minutes old)
-                    const isStale = (Date.now() - (userGeo.updatedAt || 0)) > 30000;
-                    const isBetter = userGeo.approx || userGeo.accuracy == null || accuracy <= userGeo.accuracy || isStale;
+                    const isStale = (Date.now() - (userGeo.updatedAt || 0)) > 120000;
+                    const isBetter = userGeo.approx || userGeo.accuracy == null || accuracy < userGeo.accuracy || isStale;
                     if (!isBetter) return;
 
                     userGeo.lat = lat;
@@ -3142,9 +3162,8 @@
                     userGeo.manualPin = false;
                     userGeo.updatedAt = Date.now();
 
-                    // Reverse-geocode only when position moves meaningfully (~15m) to avoid API spam
                     const geoKey = `${lat.toFixed(4)},${lng.toFixed(4)}`;
-                    if (geoKey !== lastGeocodeKey) {
+                    if (accuracy <= 500 && geoKey !== lastGeocodeKey) {
                         lastGeocodeKey = geoKey;
                         const addrInfo = await reverseGeocode(lat, lng);
                         userGeo.city = addrInfo.city || userGeo.city;
@@ -3154,14 +3173,21 @@
                         userGeo.label = addrInfo.label || userGeo.label || "Your Area";
                         userGeo.fullAddress = addrInfo.fullAddress || userGeo.fullAddress;
 
+                        const addrEl = document.getElementById("buyerAddress");
+                        if (addrEl && !addrEl.value.trim() && userGeo.fullAddress && accuracy <= MAX_AUTO_SEND_ACCURACY_M) {
+                            addrEl.value = userGeo.fullAddress;
+                            saveBuyerDetails();
+                        }
                     }
 
-                    writeCache(GEO_CACHE_KEY, userGeo);
+                    if (accuracy <= MAX_AUTO_SEND_ACCURACY_M) {
+                        writeCache(GEO_CACHE_KEY, userGeo);
+                    }
                     applyDetectedLocation();
 
-                    if (userTriggered && !firstFixHandled) {
-                        firstFixHandled = true;
-                        showToast(`Exact location locked (±${Math.round(accuracy)} m)`, "success");
+                    if (userTriggered && !firstExactToast && accuracy <= MAX_AUTO_SEND_ACCURACY_M) {
+                        firstExactToast = true;
+                        showToast(`Exact GPS locked (±${Math.round(accuracy)} m)`, "success");
                     }
                 },
                 async () => {
@@ -3174,42 +3200,70 @@
                         }
                     }
                 },
-                { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
+                { enableHighAccuracy: true, timeout: 25000, maximumAge: 0 }
             );
         }
 
         function detectUserLocation(userTriggered = false) {
             if (!userTriggered) {
                 const geoCached = readCache(GEO_CACHE_KEY, GEO_CACHE_TTL_MS);
-                if (geoCached && geoCached.fresh && geoCached.data?.lat) {
+                if (geoCached && geoCached.fresh && hasExactGeo(geoCached.data)) {
                     userGeo = { ...userGeo, ...geoCached.data };
                     applyDetectedLocation();
                 }
             }
-            // Always run continuous high-precision tracking in background
             startAutoPrecisionTracking(userTriggered);
         }
 
-        // Only a recent precise GPS fix, or a recent pin set by the customer, may be sent
-        function hasExactLocation() {
-            if (!userGeo.lat || !userGeo.lng || userGeo.approx) return false;
-            const age = Date.now() - (userGeo.updatedAt || 0);
-            if (userGeo.manualPin) return age < 600000;
-            return userGeo.accuracy != null && userGeo.accuracy <= 20 && age < 60000;
-        }
+        function ensureExactDeliveryLocation(maxWaitMs = 15000) {
+            return new Promise((resolve) => {
+                if (hasExactGeo()) {
+                    resolve({ ...userGeo });
+                    return;
+                }
+                if (!navigator.geolocation) {
+                    resolve(null);
+                    return;
+                }
 
-        // Ask the phone for a new reading (kept under 5 s so WhatsApp can still open)
-        function refreshExactLocation() {
-            return new Promise(resolve => {
-                if (!navigator.geolocation) return resolve();
-                navigator.geolocation.getCurrentPosition(pos => {
-                    const c = pos.coords;
-                    Object.assign(userGeo, { lat: c.latitude, lng: c.longitude, accuracy: c.accuracy,
-                        approx: false, manualPin: false, updatedAt: Date.now() });
-                    writeCache(GEO_CACHE_KEY, userGeo);
-                    updateCartGpsBadge();
-                    resolve();
-                }, () => resolve(), { enableHighAccuracy: true, maximumAge: 0, timeout: 4000 });
+                let best = (userGeo.lat && userGeo.lng && !userGeo.approx && userGeo.accuracy != null)
+                    ? { lat: userGeo.lat, lng: userGeo.lng, accuracy: userGeo.accuracy }
+                    : null;
+                let done = false;
+
+                const finish = () => {
+                    if (done) return;
+                    done = true;
+                    clearTimeout(timer);
+                    navigator.geolocation.clearWatch(tempWatch);
+
+                    if (best && best.accuracy <= MAX_AUTO_SEND_ACCURACY_M) {
+                        userGeo.lat = best.lat;
+                        userGeo.lng = best.lng;
+                        userGeo.accuracy = best.accuracy;
+                        userGeo.approx = false;
+                        userGeo.updatedAt = Date.now();
+                        writeCache(GEO_CACHE_KEY, userGeo);
+                        updateCartGpsBadge();
+                        resolve({ ...userGeo });
+                    } else {
+                        resolve(null);
+                    }
+                };
+
+                const tempWatch = navigator.geolocation.watchPosition(
+                    (pos) => {
+                        const c = pos.coords;
+                        if (!best || c.accuracy < best.accuracy) {
+                            best = { lat: c.latitude, lng: c.longitude, accuracy: c.accuracy };
+                        }
+                        if (best.accuracy <= 25) finish();
+                    },
+                    () => finish(),
+                    { enableHighAccuracy: true, maximumAge: 0, timeout: maxWaitMs }
+                );
+
+                const timer = setTimeout(finish, maxWaitMs);
             });
         }
 
@@ -4198,6 +4252,12 @@
             if (!btn) return;
             activeCartFilter = btn.dataset.cartTab;
             updateCartUI();
+            const itemsEl = document.getElementById("cartItems");
+            if (itemsEl) itemsEl.scrollTop = 0;
+            const activeTab = document.querySelector("#cartShopTabs .cart-shop-tab.active");
+            if (activeTab && typeof activeTab.scrollIntoView === "function") {
+                activeTab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+            }
         });
 
         document.getElementById("cartItems").addEventListener("click", (e) => {
@@ -4236,483 +4296,6 @@
                 addToCart(currentModalProduct.id);
                 closeProductModal();
             }
-        }
-
-        /* ── OPTIONAL MANUAL PIN PICKER + AUTOMATIC WHATSAPP ORDER SEND ── */
-        const LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
-        let leafletReady = null;
-
-        function loadLeaflet() {
-            if (window.L) return Promise.resolve(true);
-            if (leafletReady) return leafletReady;
-            leafletReady = new Promise(resolve => {
-                const css = document.createElement("link");
-                css.rel = "stylesheet";
-                css.href = LEAFLET + "leaflet.min.css";
-                document.head.appendChild(css);
-                const js = document.createElement("script");
-                js.src = LEAFLET + "leaflet.min.js";
-                js.onload = () => resolve(true);
-                js.onerror = () => { leafletReady = null; resolve(false); };
-                document.head.appendChild(js);
-            });
-            return leafletReady;
-        }
-
-        async function openPinPickerManual() {
-            if (document.getElementById("pinPicker")) return;
-            const box = document.createElement("div");
-            box.id = "pinPicker";
-            box.style.cssText = "position:fixed;inset:0;z-index:100000;background:#fff;color:#111;display:flex;flex-direction:column";
-            const btn = "width:100%;padding:14px;border-radius:10px;font-size:16px;cursor:pointer;margin-top:8px;border:1px solid #888;background:#fff;color:#111";
-            box.innerHTML = `<div style="padding:12px"><strong>Adjust exact delivery pin (optional)</strong><div id="pinInfo" role="status" style="font-size:14px;margin-top:4px">Drag the pin or tap your exact gate/door.</div></div>
-                <div id="pinMap" style="flex:1;min-height:200px"></div>
-                <div style="padding:12px">
-                    <button type="button" id="pinSave" style="${btn};background:#128c4b;border-color:#128c4b;color:#fff">Save Exact Pin</button>
-                    <button type="button" id="pinGps" style="${btn}">Use Live GPS</button>
-                    <button type="button" id="pinCancel" style="${btn}">Cancel</button>
-                </div>`;
-            document.body.appendChild(box);
-
-            const $ = id => box.querySelector("#" + id);
-            const info = $("pinInfo");
-            let map = null, marker = null;
-            let point = (userGeo.lat && userGeo.lng) ? { lat: userGeo.lat, lng: userGeo.lng } : { lat: 22.2604, lng: 84.8536 };
-
-            const close = () => { if (map) map.remove(); map = null; box.remove(); };
-            let chosen = hasExactLocation();
-            const place = (lat, lng, zoom) => {
-                point = { lat, lng };
-                if (!map) return;
-                if (!marker) {
-                    marker = L.marker([lat, lng], { draggable: true }).addTo(map);
-                    marker.on("dragend", () => {
-                        const p = marker.getLatLng();
-                        point = { lat: p.lat, lng: p.lng };
-                        chosen = true;
-                        info.textContent = `Exact pin set: ${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}`;
-                    });
-                } else marker.setLatLng([lat, lng]);
-                map.setView([lat, lng], zoom || map.getZoom());
-            };
-
-            $("pinCancel").onclick = close;
-            $("pinGps").onclick = () => {
-                userGeo.manualPin = false;
-                startAutoPrecisionTracking(true);
-                close();
-                showToast("Switched back to live auto-GPS", "info");
-            };
-            $("pinSave").onclick = async () => {
-                if (!chosen) { info.textContent = "Tap your door on the map first."; return; }
-                userGeo.lat = point.lat;
-                userGeo.lng = point.lng;
-                userGeo.accuracy = 0;
-                userGeo.approx = false;
-                userGeo.manualPin = true;
-                userGeo.updatedAt = Date.now();
-                const addrInfo = await reverseGeocode(point.lat, point.lng);
-                userGeo.city = addrInfo.city || userGeo.city;
-                userGeo.state = addrInfo.state || userGeo.state;
-                userGeo.label = addrInfo.label || userGeo.label;
-                userGeo.fullAddress = addrInfo.fullAddress || userGeo.fullAddress;
-                writeCache(GEO_CACHE_KEY, userGeo);
-                applyDetectedLocation();
-                close();
-                showToast("Pin saved. Now tap the order button again.", "success");
-            };
-
-            const ok = await loadLeaflet();
-            if (!box.isConnected) return;
-            if (ok) {
-                map = L.map($("pinMap")).setView([point.lat, point.lng], userGeo.lat ? 18 : 13);
-                const street = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-                    { maxZoom: 19, attribution: "© OpenStreetMap contributors" }).addTo(map);
-                const satellite = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-                    { maxZoom: 19, maxNativeZoom: 18, attribution: "Imagery © Esri" });
-                L.control.layers({ "Street": street, "Satellite": satellite }).addTo(map);
-                place(point.lat, point.lng, userGeo.lat ? 18 : 13);
-                map.on("click", e => {
-                    place(e.latlng.lat, e.latlng.lng);
-                    chosen = true;
-                    info.textContent = `Exact pin set: ${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
-                });
-            }
-        }
-
-        // Automatically locks best GPS and opens WhatsApp directly (no manual popup)
-        document.addEventListener("click", async e => {
-            const link = e.target.closest("a.cart-shop-wa-btn, #modalOrderWa");
-            if (!link) return;
-            e.preventDefault();
-
-            const url = new URL(link.href);
-            const phone = url.pathname.replace(/\D/g, "");
-            let text = url.searchParams.get("text") || "";
-
-            if (link.id === "modalOrderWa") {
-                const name = (document.getElementById("buyerName")?.value || "").trim();
-                const address = (document.getElementById("buyerAddress")?.value || "").trim();
-                if (name) text += `\n👤 Customer: ${name}`;
-                if (address) text += `\n📍 Delivery Address: ${address}`;
-            }
-
-            if (!hasExactLocation()) {
-                if (link.dataset.busy) return;
-                link.dataset.busy = "1";
-                const label = link.textContent;
-                link.textContent = "📡 Getting exact location...";
-                await refreshExactLocation();
-                link.textContent = label;
-                delete link.dataset.busy;
-            }
-            if (!hasExactLocation()) {
-                showToast("GPS is not exact here. Tap your door on the map, save, then order.", "error");
-                openPinPickerManual();
-                return;
-            }
-
-            text += `\n\n🗺️ Delivery location:\nhttps://www.google.com/maps?q=${userGeo.lat.toFixed(6)},${userGeo.lng.toFixed(6)}`;
-            text += userGeo.manualPin ? `\n(Pin set by customer)` : `\n(GPS, within about ${Math.round(userGeo.accuracy)} m)`;
-
-            const query = `phone=${phone}&text=${encodeURIComponent(text)}`;
-            window.location.href = `whatsapp://send?${query}`;
-            showWebFallback(link, query);
-        });
-
-        function showWebFallback(link, query) {
-            let alt = link.parentElement.querySelector(".wa-web-fallback");
-            if (!alt) {
-                alt = document.createElement("a");
-                alt.className = "wa-web-fallback";
-                alt.target = "_blank";
-                alt.rel = "noopener";
-                alt.textContent = "WhatsApp didn't open? Use WhatsApp Web";
-                alt.style.cssText = "display:block;width:100%;text-align:center;margin-top:8px;font-size:13px;color:inherit;text-decoration:underline";
-                link.after(alt);
-            }
-            alt.href = `https://web.whatsapp.com/send?${query}`;
-        }
-
-        /* ── INITIALIZATION ── */
-        async function init() {
-            initTheme();
-            loadData();
-            const addrBox = document.getElementById("buyerAddress");
-            if (addrBox && !localStorage.getItem("dukan_addr_cleaned")) {
-                if (addrBox.value.endsWith(", India") && addrBox.value.split(",").length >= 4) {
-                    addrBox.value = "";
-                    saveBuyerDetails();
-                }
-                localStorage.setItem("dukan_addr_cleaned", "1");
-            }
-            updateCartUI();
-            updateWishlistUI();
-            updateLoginButtonUI();
-
-            const params = new URLSearchParams(window.location.search);
-            const urlShopId = params.get("shop");
-            const urlPage = params.get("page");
-            const savedPage = localStorage.getItem("dukan_page");
-            const savedShopId = localStorage.getItem("dukan_shop_id");
-
-            const wantsDashboard = urlPage === "dashboard" || (!urlShopId && savedPage === "dashboard" && hasValidSellerSession());
-
-            if (wantsDashboard && !hasValidSellerSession()) {
-                goToLoginPage("dashboard", true);
-                return;
-            }
-
-            const targetShopId = urlShopId || (!wantsDashboard && savedPage === "shop" ? savedShopId : null);
-
-            const cachedShops = readCache(SHOPS_CACHE_KEY, CACHE_TTL_MS);
-            if (cachedShops && cachedShops.data?.length) {
-                allShops = cachedShops.data;
-                syncCartShopsMetadata();
-                updateCartUI();
-                displayStores("", Boolean(userGeo.label));
-            }
-        /* ── AUTOMATIC HIGH-PRECISION LOCATION ENGINE (NO 5KM ERRORS) ── */
-        const MAX_AUTO_SEND_ACCURACY_M = 100; // Never auto-send readings wider than 100 m
-
-        function haversineKm(lat1, lon1, lat2, lon2) {
-            const R = 6371;
-            const dLat = (lat2 - lat1) * Math.PI / 180;
-            const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-        }
-
-        function setLocStatus(html, isSearching = false, showClear = false) {
-            document.getElementById("locDot").classList.toggle("searching", isSearching);
-            document.getElementById("locStatusText").innerHTML = html + (showClear ? ` <button onclick="clearLocationFilter()">Show All</button>` : "");
-        }
-
-        function hasExactGeo(g = userGeo) {
-            if (!g || g.lat == null || g.lng == null) return false;
-            if (g.manualPin) return true;
-            return !g.approx && g.accuracy != null && g.accuracy <= MAX_AUTO_SEND_ACCURACY_M;
-        }
-
-        function updateCartGpsBadge() {
-            const pill = document.getElementById("cartGpsPill");
-            const txt = document.getElementById("cartGpsText");
-            if (!pill || !txt) return;
-
-            if (userGeo.manualPin && userGeo.lat && userGeo.lng) {
-                pill.classList.remove("searching");
-                txt.textContent = `📌 Exact pin locked (${userGeo.lat.toFixed(6)}, ${userGeo.lng.toFixed(6)})`;
-            } else if (hasExactGeo()) {
-                pill.classList.remove("searching");
-                txt.textContent = `📡 Exact GPS locked (±${Math.round(userGeo.accuracy)} m) — auto-attached`;
-            } else if (userGeo.lat && userGeo.lng && !userGeo.approx && userGeo.accuracy != null) {
-                pill.classList.add("searching");
-                txt.textContent = `⚠️ Weak GPS (±${Math.round(userGeo.accuracy)} m) — tap "Adjust pin"`;
-            } else if (userGeo.approx) {
-                pill.classList.add("searching");
-                txt.textContent = `⚠️ Coarse IP location — tap "Adjust pin" for door`;
-            } else {
-                pill.classList.add("searching");
-                txt.textContent = `📡 Waiting for exact GPS (≤100 m)...`;
-            }
-        }
-
-        async function reverseGeocode(lat, lng) {
-            try {
-                const res = await fetchWithTimeout(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`, {}, 7000);
-                const data = await res.json();
-                const addr = data.address || {};
-                const city = addr.city || addr.town || addr.village || addr.suburb || "";
-                const district = addr.state_district || addr.county || "";
-                const state = addr.state || "";
-                const postcode = addr.postcode || "";
-                const label = [city, state].filter(Boolean).join(", ") || district || "Your Area";
-                const fullAddress = data.display_name || label;
-                return { city, district, state, postcode, label, fullAddress };
-            } catch (e) {
-                return { city: "", district: "", state: "", postcode: "", label: "Your Area", fullAddress: "" };
-            }
-        }
-
-        // Used ONLY for finding nearby stores on home page — NEVER for delivery coordinates
-        async function detectByIP() {
-            try {
-                const res = await fetchWithTimeout("https://get.geojs.io/v1/ip/geo.json", {}, 5000);
-                const data = await res.json();
-                const city = data.city || "", state = data.region || "";
-                const lat = parseFloat(data.latitude) || null, lng = parseFloat(data.longitude) || null;
-                const label = [city, state].filter(Boolean).join(", ");
-                if (label && !userGeo.lat) {
-                    userGeo = {
-                        ...userGeo,
-                        lat, lng, accuracy: null,
-                        city, district: "", state, postcode: "",
-                        label, fullAddress: "",
-                        approx: true, manualPin: false, updatedAt: Date.now()
-                    };
-                    applyDetectedLocation();
-                    return true;
-                }
-            } catch (e) { }
-            return false;
-        }
-
-        function applyDetectedLocation() {
-            const locInput = document.getElementById("locationInput");
-            if (locInput && !locInput.matches(":focus")) {
-                locInput.value = userGeo.city || userGeo.label;
-            }
-            document.getElementById("nearbySectionTitle").textContent = `Verified Dealers Near ${userGeo.label || "You"}`;
-            let detail = "";
-            if (userGeo.manualPin) {
-                detail = " (exact pin)";
-            } else if (userGeo.approx) {
-                detail = " (approx. IP — for store list only)";
-            } else if (userGeo.accuracy != null) {
-                detail = ` (GPS ±${Math.round(userGeo.accuracy)} m)`;
-            }
-            setLocStatus(`Showing stores near <strong>${escHtml(userGeo.label || "Your Area")}</strong>${detail}`, false, true);
-            updateCartGpsBadge();
-            if (allShops.length) displayStores("", true);
-            updateCartWhatsAppLinks();
-        }
-
-        function clearLocationFilter() {
-            document.getElementById("locationInput").value = "";
-            userGeo = {
-                lat: null, lng: null, accuracy: null,
-                city: "", district: "", state: "", postcode: "",
-                label: "", fullAddress: "", approx: false, manualPin: false, updatedAt: 0
-            };
-            localStorage.removeItem(GEO_CACHE_KEY);
-            lastGeocodeKey = "";
-            document.getElementById("nearbySectionTitle").textContent = "Verified Dealers in Area";
-            setLocStatus(`Showing all registered stores <button onclick="detectUserLocation(true)">Detect Location</button>`, false, false);
-            updateCartGpsBadge();
-            displayStores("", false);
-            updateCartWhatsAppLinks();
-        }
-
-        function quickFilterCity(city) {
-            document.getElementById("locationInput").value = city;
-            filterStores();
-            document.getElementById("shopsAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-
-        function stopGeoWatch() {
-            if (geoWatchId !== null && navigator.geolocation) {
-                navigator.geolocation.clearWatch(geoWatchId);
-                geoWatchId = null;
-            }
-        }
-
-        function startAutoPrecisionTracking(userTriggered = false) {
-            if (!navigator.geolocation) {
-                detectByIP().then(ok => {
-                    if (!ok) setLocStatus("Location unavailable. Enter your city above.", false, false);
-                });
-                return;
-            }
-
-            if (userTriggered) {
-                userGeo.manualPin = false;
-                userGeo.accuracy = null;
-                userGeo.approx = false;
-            }
-
-            stopGeoWatch();
-            const btn = document.getElementById("locateBtn");
-            btn.classList.add("locating");
-            if (!hasExactGeo()) setLocStatus("Locking onto your exact GPS location...", true, false);
-            updateCartGpsBadge();
-
-            let firstExactToast = false;
-
-            geoWatchId = navigator.geolocation.watchPosition(
-                async (pos) => {
-                    btn.classList.remove("locating");
-                    const { latitude: lat, longitude: lng, accuracy } = pos.coords;
-
-                    if (userGeo.manualPin && !userTriggered) return;
-
-                    const isStale = (Date.now() - (userGeo.updatedAt || 0)) > 120000;
-                    const isBetter = userGeo.approx || userGeo.accuracy == null || accuracy < userGeo.accuracy || isStale;
-                    if (!isBetter) return;
-
-                    userGeo.lat = lat;
-                    userGeo.lng = lng;
-                    userGeo.accuracy = accuracy;
-                    userGeo.approx = false;
-                    userGeo.manualPin = false;
-                    userGeo.updatedAt = Date.now();
-
-                    // Only reverse-geocode when the fix is reasonably accurate (< 500m)
-                    const geoKey = `${lat.toFixed(4)},${lng.toFixed(4)}`;
-                    if (accuracy <= 500 && geoKey !== lastGeocodeKey) {
-                        lastGeocodeKey = geoKey;
-                        const addrInfo = await reverseGeocode(lat, lng);
-                        userGeo.city = addrInfo.city || userGeo.city;
-                        userGeo.district = addrInfo.district || userGeo.district;
-                        userGeo.state = addrInfo.state || userGeo.state;
-                        userGeo.postcode = addrInfo.postcode || userGeo.postcode;
-                        userGeo.label = addrInfo.label || userGeo.label || "Your Area";
-                        userGeo.fullAddress = addrInfo.fullAddress || userGeo.fullAddress;
-
-                        const addrEl = document.getElementById("buyerAddress");
-                        if (addrEl && !addrEl.value.trim() && userGeo.fullAddress && accuracy <= MAX_AUTO_SEND_ACCURACY_M) {
-                            addrEl.value = userGeo.fullAddress;
-                            saveBuyerDetails();
-                        }
-                    }
-
-                    // Only cache exact readings so stale coarse readings never stick around
-                    if (accuracy <= MAX_AUTO_SEND_ACCURACY_M) {
-                        writeCache(GEO_CACHE_KEY, userGeo);
-                    }
-                    applyDetectedLocation();
-
-                    if (userTriggered && !firstExactToast && accuracy <= MAX_AUTO_SEND_ACCURACY_M) {
-                        firstExactToast = true;
-                        showToast(`Exact GPS locked (±${Math.round(accuracy)} m)`, "success");
-                    }
-                },
-                async () => {
-                    btn.classList.remove("locating");
-                    if (!userGeo.lat) {
-                        const ipOk = await detectByIP();
-                        if (!ipOk) {
-                            setLocStatus(`Location access denied. Type your city above or <button onclick="detectUserLocation(true)">Retry</button>`, false, false);
-                            if (userTriggered) showToast("Please allow location access in your browser.", "error");
-                        }
-                    }
-                },
-                { enableHighAccuracy: true, timeout: 25000, maximumAge: 0 }
-            );
-        }
-
-        function detectUserLocation(userTriggered = false) {
-            if (!userTriggered) {
-                const geoCached = readCache(GEO_CACHE_KEY, GEO_CACHE_TTL_MS);
-                if (geoCached && geoCached.fresh && hasExactGeo(geoCached.data)) {
-                    userGeo = { ...userGeo, ...geoCached.data };
-                    applyDetectedLocation();
-                }
-            }
-            startAutoPrecisionTracking(userTriggered);
-        }
-
-        // Waits up to 15s for a TRUE GPS fix (<= 100m). Never returns a coarse IP reading.
-        function ensureExactDeliveryLocation(maxWaitMs = 15000) {
-            return new Promise((resolve) => {
-                if (hasExactGeo()) {
-                    resolve({ ...userGeo });
-                    return;
-                }
-                if (!navigator.geolocation) {
-                    resolve(null);
-                    return;
-                }
-
-                let best = (userGeo.lat && userGeo.lng && !userGeo.approx && userGeo.accuracy != null)
-                    ? { lat: userGeo.lat, lng: userGeo.lng, accuracy: userGeo.accuracy }
-                    : null;
-                let done = false;
-
-                const finish = () => {
-                    if (done) return;
-                    done = true;
-                    clearTimeout(timer);
-                    navigator.geolocation.clearWatch(tempWatch);
-
-                    if (best && best.accuracy <= MAX_AUTO_SEND_ACCURACY_M) {
-                        userGeo.lat = best.lat;
-                        userGeo.lng = best.lng;
-                        userGeo.accuracy = best.accuracy;
-                        userGeo.approx = false;
-                        userGeo.updatedAt = Date.now();
-                        writeCache(GEO_CACHE_KEY, userGeo);
-                        updateCartGpsBadge();
-                        resolve({ ...userGeo });
-                    } else {
-                        // Signal that GPS wasn't tight enough -> open pin picker
-                        resolve(null);
-                    }
-                };
-
-                const tempWatch = navigator.geolocation.watchPosition(
-                    (pos) => {
-                        const c = pos.coords;
-                        if (!best || c.accuracy < best.accuracy) {
-                            best = { lat: c.latitude, lng: c.longitude, accuracy: c.accuracy };
-                        }
-                        if (best.accuracy <= 25) finish(); // Great satellite lock
-                    },
-                    () => finish(),
-                    { enableHighAccuracy: true, maximumAge: 0, timeout: maxWaitMs }
-                );
-
-                const timer = setTimeout(finish, maxWaitMs);
-            });
         }
 
         /* ── OPTIONAL/FALLBACK SATELLITE PIN PICKER + WHATSAPP ORDER SEND ── */
@@ -4829,7 +4412,6 @@
             }
         }
 
-        // Auto-sends if GPS <= 100m or pin confirmed; otherwise opens satellite map so rider never gets wrong 5km spot
         document.addEventListener("click", async e => {
             const link = e.target.closest("a.cart-shop-wa-btn, #modalOrderWa");
             if (!link) return;
@@ -4885,7 +4467,64 @@
             alt.href = `https://web.whatsapp.com/send?${query}`;
         }
 
-                    }
+        /* ── INITIALIZATION ── */
+        async function init() {
+            initTheme();
+            loadData();
+            const addrBox = document.getElementById("buyerAddress");
+            if (addrBox && !localStorage.getItem("dukan_addr_cleaned")) {
+                if (addrBox.value.endsWith(", India") && addrBox.value.split(",").length >= 4) {
+                    addrBox.value = "";
+                    saveBuyerDetails();
+                }
+                localStorage.setItem("dukan_addr_cleaned", "1");
+            }
+            updateCartUI();
+            updateWishlistUI();
+            updateLoginButtonUI();
+
+            const params = new URLSearchParams(window.location.search);
+            const urlShopId = params.get("shop");
+            const urlPage = params.get("page");
+            const savedPage = localStorage.getItem("dukan_page");
+            const savedShopId = localStorage.getItem("dukan_shop_id");
+
+            const wantsDashboard = urlPage === "dashboard" || (!urlShopId && savedPage === "dashboard" && hasValidSellerSession());
+
+            if (wantsDashboard && !hasValidSellerSession()) {
+                goToLoginPage("dashboard", true);
+                return;
+            }
+
+            const targetShopId = urlShopId || (!wantsDashboard && savedPage === "shop" ? savedShopId : null);
+
+            const cachedShops = readCache(SHOPS_CACHE_KEY, CACHE_TTL_MS);
+            if (cachedShops && cachedShops.data?.length) {
+                allShops = cachedShops.data;
+                syncCartShopsMetadata();
+                updateCartUI();
+                displayStores("", Boolean(userGeo.label));
+            }
+
+            detectUserLocation(false);
+
+            const freshShops = await fetchShops(!cachedShops);
+            if (freshShops.length) {
+                allShops = freshShops;
+                syncCartShopsMetadata();
+                updateCartUI();
+                displayStores(lastSearchMode.manualLoc, Boolean(userGeo.label || userGeo.lat));
+            } else if (!allShops.length) {
+                displayStores("", false);
+            }
+
+            if (wantsDashboard && hasValidSellerSession()) {
+                await openDashboard(false);
+            } else if (targetShopId) {
+                const targetShop = allShops.find(s => String(s.id) === String(targetShopId));
+                if (targetShop) await openShop(targetShop, true, false);
+            }
+        }
 
         init();
     </script>
