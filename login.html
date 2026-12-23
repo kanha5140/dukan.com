@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop login — dukan.com</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABgFBMVEX+/v79xBQEVRoNZiQSeiQAShMFZhgGdhcHWCLyvA2XuKEXhCaNuJWtybLK3M799NTl6+gxc0YFJ1DV5td6jKOWobQAGkav0rT9yi8nhTbYtBdviBpnqXGTlRY4iEeNwpT82Wz85JT96asNgRw3U3Vjd5FHmlN3pYmbxaL+1FAVNVxOdhdapmW0pBUADj0saixRaIdIi1Z5tYGHq42+18LHqhAvaR0AED4qSGwmeTZDW3tvsnmKma787sMATiA4kkVGdCFBek9bmmdNoldsmXWFiw+0vMg1dR11hp53kBq8ws3e5uH/0jMgPmRcco9ThBtWimN8kqytmwahu6bDydLR2Ob3zlAcPmUeakEvbUAwkT1AX4RFbxpMYH5Lgz90hiCAj6SfoRm7v32uuojbtiPSv1TO1LL83of/8J0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHfKobAAAAgHRSTlP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGPW/VkAAAQxSURBVHja7VcHc+I4GJVtLJnYxsYEG4MphkAoIZRAQoBs+l6SLbf9eq///xfcJ8mmhcya3NzM7cx+wzB8st/T09OnAkKf4xOMRP3x2JTu1VwSeyy8WIsRQmIx93HwukvBEORxBF4AB4JCJIC5gseADAj2IgnGhZ6nOWGqA5ioLiPAxUh+E0wjdpFi6SmJkdpeMAYz0hB6TDDQ6JA4RCX9fuChF9F0zPUSPECoT0hRC018FtF2l9pWqBEMpl/iuh5aqEedtwGVgGuaixPI7acYXo0RbYPKwQDCpwlXQ31wUYXeiapvUjuOi8ECdwCgCYYiJm5/0/LT9wqFYyp64nmT4uC/X+nm1kpo2uwHjYUn6wmSsjgLmcdSFibw6a3D74oSRDYOIeQVFmfCYpajmZClb4lrptMRJYyVW4FFS2F95XjWpokiHvIsp1CG+5YeYyDAWfZOHHOx1xwyDMQHD6kELK2uqQsm4MslhJznaZbpEZ8E6S2TsGLDFsWHAoT8E87Q5mmcZ0pLmEtYsSEl0QFIgQChtaRZEA6DPL7gggSLZB4FLmC5x3sEcvgcugOC4zleY3jpi+D9Nh+ziOOhIl4D4awIOT6Ii9lhg1mD9Ev4nFugBPM2IwgnktcCMISHVI8TkPiyBUqoKGScj4lLwFJAEOMEs/c7HC+fzQhkPiglJLjlEkIfC5xAHHKLGprMSld+2wg0/QlY2pD0g4ZDThBWk8P2cAl6hOdxwUA9umDkK3TCGuJlpNGlJCsp1GBvXMsKRYi7s3XQOy5oSVH+rZTJlAxoOEh2zumaNaChcUK3yFedb65ofz40+JIsbl0AZGU1i3LULU8SxdSa7WCFIN19WTUfJEh8nKBqW0c//xsCZCaao2l6HtO7jQiol2PL3t8/2t+nX0e2/SISgVFqZDJsKztBU3u8PYuxVY2owDBOyuWyX4ZFYnfnN46u/XRDDyB2rK++2349fQ0CdqxRVBON0gc2hhJCN/Zo3O12qxAju7pIAKd8Qit4DygwDBiCDzbezVHj+QiAQNG8GI55iY9WYtPa4TGymkt1AGgoxnk9GobxIxbvE1StZtOCgO/tBQK5U0dm/bLCb2z+80yw12Uapb/KxnI1pZ+apvksfbdY1a/epvRLFU58TvDHmzyNdnuYZcs9U/LnJDeW9Q6hl1bz/eKFe+KSiqpWCL8xHCSTX0sKPz87Zz/lh3ACPi8FSnbsozRCL+wFC51ahagqCKgNlgpf167OJXoQi0onByyUBKH33Rt4+u6H6Qx+SihcJd/CPdRZc6O/SjIxSqd1PQRT/GVLErUArsJu4qjrr72mvnvOSaTvc2+ymcbfIUnKq1RUhq/BBO5VyOTh20pIAiNqXbd//+DDxpa6rIBxEJUi7X42Cw+THEDs0jj4teQzV1NOsVjUaP0UNfjhfP4L+P+IfwD1PGuPLZ2mkQAAAABJRU5ErkJggg==" />
+<style>
+:root{--bg:#0a0f0d;--card:#16241e;--field:#111a16;--accent:#e5ad53;--green:#5ca962;--on-green:#0a0f0d;--red:#e07a7a;--text:#f1f5f3;--muted:#92aba0;--border:#2b473a}
+[data-theme="light"]{--bg:#f4f7f4;--card:#fff;--field:#f1f6f2;--accent:#965d0d;--green:#2d7a3e;--on-green:#fff;--red:#b83232;--text:#132119;--muted:#4d6357;--border:#c4d6ca}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Syne',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;display:grid;place-items:center;padding:20px}
+main{width:100%;max-width:400px;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 24px}
+.logo{font:900 1.5rem 'Playfair Display',Georgia,serif;color:var(--accent);text-decoration:none}
+h1{font:900 1.6rem 'Playfair Display',Georgia,serif;margin:22px 0 6px}
+p{color:var(--muted);font-size:.9rem;line-height:1.5}
+label{display:block;font-size:.85rem;font-weight:600;margin:18px 0 6px}
+input{width:100%;background:var(--field);border:1px solid var(--border);border-radius:12px;padding:13px 14px;color:var(--text);font:inherit;font-size:16px}
+#otp{font-size:1.6rem;letter-spacing:.5em;text-align:center}
+button{font:inherit;cursor:pointer;border:0}
+.primary{width:100%;margin-top:20px;background:var(--green);color:var(--on-green);border-radius:30px;padding:14px;font-weight:700}
+.link{background:none;color:var(--accent);text-decoration:underline;padding:6px 0}
+.row{display:flex;justify-content:space-between;margin-top:12px;font-size:.85rem}
+button:disabled{opacity:.55;cursor:default}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#msg{min-height:1.5em;margin-top:14px;text-align:center}
+#msg.error{color:var(--red)}
+#msg.ok{color:var(--green)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <a class="logo" href="index.html">dukan.com</a>
+  <h1>Shop owner login</h1>
+  <p id="hint">Enter the mobile number and mail id registered for your shop.</p>
+
+  <form id="sendForm">
+    <label for="phone">Mobile number</label>
+    <input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" required>
+    <label for="email">Mail id</label>
+    <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <button class="primary" id="sendBtn">Send OTP</button>
+  </form>
+
+  <form id="otpForm" hidden>
+    <label for="otp">6-digit OTP</label>
+    <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+    <button class="primary" id="verifyBtn">Verify and log in</button>
+    <div class="row">
+      <button type="button" class="link" id="changeBtn">Change details</button>
+      <button type="button" class="link" id="resendBtn">Resend OTP</button>
+    </div>
+  </form>
+
+  <p id="msg" role="status"></p>
+</main>
+
+<script>
+// Paste your Apps Script web app URL (ends with /exec) here
+const API_URL = "https://script.google.com/macros/s/AKfycbw6kWwg_E2y1Wb1WRx19JC_-nh18rZhigI7njcbaJ2ybFrrEjmhFS9jz494CUloCwQAnQ/exec";
+
+try { document.documentElement.dataset.theme = localStorage.getItem("dukan_theme") || "dark"; } catch (e) {}
+
+const $ = id => document.getElementById(id);
+let creds = null, timer = null;
+
+function show(text, type = "") { $("msg").textContent = text; $("msg").className = type; }
+
+async function api(data) {
+  if (!API_URL.startsWith("https://")) throw new Error("Setup needed: add your web app URL in login.html.");
+  // text/plain avoids a CORS preflight, which Apps Script cannot answer
+  const res = await fetch(API_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+  const out = await res.json();
+  if (!out.ok) throw new Error(out.message);
+  return out;
+}
+
+async function run(button, busyText, task) {
+  const label = button.textContent;
+  button.disabled = true;
+  button.textContent = busyText;
+  show("");
+  try { await task(); }
+  catch (e) {
+    show(e instanceof TypeError || e instanceof SyntaxError ? "Could not reach the server. Check your internet and try again." : e.message, "error");
+  }
+  button.textContent = label;
+  button.disabled = false;
+}
+
+function cooldown() {
+  let s = 60;
+  const b = $("resendBtn");
+  clearInterval(timer);
+  b.disabled = true;
+  b.textContent = `Resend in ${s}s`;
+  timer = setInterval(() => {
+    s--;
+    b.textContent = s > 0 ? `Resend in ${s}s` : "Resend OTP";
+    if (s <= 0) { b.disabled = false; clearInterval(timer); }
+  }, 1000);
+}
+
+async function sendOtp() {
+  const out = await api({ action: "send", ...creds });
+  $("sendForm").hidden = true;
+  $("otpForm").hidden = false;
+  $("hint").textContent = `Enter the OTP sent to ${creds.email}. Check spam too.`;
+  show(out.message, "ok");
+  $("otp").value = "";
+  $("otp").focus();
+  cooldown();
+}
+
+$("sendForm").onsubmit = e => {
+  e.preventDefault();
+  const phone = $("phone").value.replace(/\D/g, "").slice(-10);
+  if (phone.length !== 10) return show("Enter a 10-digit mobile number.", "error");
+  creds = { phone, email: $("email").value.trim().toLowerCase() };
+  run($("sendBtn"), "Sending…", sendOtp);
+};
+
+$("otpForm").onsubmit = e => {
+  e.preventDefault();
+  run($("verifyBtn"), "Checking…", async () => {
+    const out = await api({ action: "verify", otp: $("otp").value.trim(), ...creds });
+    localStorage.setItem("dukan_logged_in_shop", JSON.stringify(out.shop));
+    location.replace("index.html?page=dashboard");
+  });
+};
+
+$("resendBtn").onclick = async () => {
+  $("resendBtn").disabled = true;
+  try { await sendOtp(); }
+  catch (e) { show(e.message, "error"); $("resendBtn").disabled = false; }
+};
+
+$("changeBtn").onclick = () => {
+  clearInterval(timer);
+  $("otpForm").hidden = true;
+  $("sendForm").hidden = false;
+  $("hint").textContent = "Enter the mobile number and mail id registered for your shop.";
+  show("");
+};
+</script>
+</body>
+</html>
