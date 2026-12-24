@@ -260,6 +260,7 @@ input:focus, select:focus, textarea:focus{
   font-size:.86rem;
   font-weight:700;
   margin-bottom:2px;
+  word-break:break-word;
 }
 .upload-sub{
   font-size:.76rem;
@@ -268,8 +269,8 @@ input:focus, select:focus, textarea:focus{
 }
 .file-note{
   margin-top:6px;
-  font-size:.75rem;
-  color:var(--accent);
+  font-size:.76rem;
+  color:var(--green);
   line-height:1.4;
 }
 
@@ -289,8 +290,24 @@ button{font:inherit;cursor:pointer;border:0}
   gap:8px;
   transition:background .2s, transform .1s;
 }
-.primary:hover{background:var(--green-hover)}
-.primary:active{transform:scale(.99)}
+.primary:hover:not(:disabled){background:var(--green-hover)}
+.primary:active:not(:disabled){transform:scale(.99)}
+button:disabled{opacity:.6;cursor:not-allowed}
+
+.accent-btn{
+  width:100%;
+  margin-top:10px;
+  background:var(--accent);
+  color:#0a0f0d;
+  border-radius:30px;
+  padding:13px 18px;
+  font-weight:700;
+  font-size:.92rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
 
 .secondary-link{
   display:inline-flex;
@@ -332,7 +349,7 @@ button{font:inherit;cursor:pointer;border:0}
 /* Greeting / Success State */
 .success-card{
   text-align:center;
-  padding:18px 8px;
+  padding:14px 6px;
 }
 .success-icon{
   width:68px;
@@ -343,7 +360,7 @@ button{font:inherit;cursor:pointer;border:0}
   display:grid;
   place-items:center;
   font-size:2rem;
-  margin:0 auto 16px;
+  margin:0 auto 14px;
 }
 .success-card h2{
   font:900 1.6rem/1.25 'Playfair Display',Georgia,serif;
@@ -351,9 +368,9 @@ button{font:inherit;cursor:pointer;border:0}
 }
 .success-card p{
   color:var(--muted);
-  font-size:.92rem;
+  font-size:.91rem;
   line-height:1.6;
-  max-width:440px;
+  max-width:450px;
   margin:0 auto 14px;
 }
 .summary-box{
@@ -362,21 +379,33 @@ button{font:inherit;cursor:pointer;border:0}
   border-radius:14px;
   padding:14px 16px;
   text-align:left;
-  font-size:.84rem;
+  font-size:.83rem;
   line-height:1.6;
-  margin:18px 0;
+  margin:14px 0;
+  word-break:break-word;
 }
 .summary-box strong{color:var(--accent)}
-.attach-reminder{
+.summary-box a{color:var(--green);text-decoration:underline}
+
+.photo-preview-card{
+  display:flex;
+  align-items:center;
+  gap:12px;
   background:var(--accent-soft);
   border:1px solid var(--accent);
-  color:var(--text);
   border-radius:12px;
-  padding:11px 14px;
-  font-size:.82rem;
-  line-height:1.45;
-  margin-bottom:16px;
+  padding:10px 12px;
+  margin-bottom:14px;
   text-align:left;
+  font-size:.81rem;
+  line-height:1.4;
+}
+.photo-preview-card img{
+  width:52px;
+  height:52px;
+  border-radius:8px;
+  object-fit:cover;
+  flex-shrink:0;
 }
 
 [hidden]{display:none!important}
@@ -410,20 +439,20 @@ button{font:inherit;cursor:pointer;border:0}
     <div>
       <a class="logo" href="index.html">dukan.com</a>
       <h2>Register your shop online.</h2>
-      <p class="aside-desc">Send your shop details and storefront image directly to our WhatsApp onboarding team to get set up quickly.</p>
+      <p class="aside-desc">Submit your shop details and storefront image directly to our WhatsApp onboarding team.</p>
 
       <ul class="steps-list">
         <li>
           <span class="step-badge">1</span>
-          <span>Fill in your shop details, contact info, and select your shop image.</span>
+          <span>Fill in your shop details, contact info, and choose your shop photo.</span>
         </li>
         <li>
           <span class="step-badge">2</span>
-          <span>Click <strong>Send via WhatsApp</strong> to share your details with our team.</span>
+          <span>Click <strong>Submit &amp; Send on WhatsApp</strong>—your photo uploads automatically so it arrives with your message.</span>
         </li>
         <li>
           <span class="step-badge">3</span>
-          <span>We verify and set up your store within <strong>24 hours</strong>, then you can log in with your mobile number &amp; mail id.</span>
+          <span>Registration takes <strong>24 hours</strong>. Once active, log in with your mobile number &amp; mail id.</span>
         </li>
       </ul>
     </div>
@@ -507,7 +536,7 @@ button{font:inherit;cursor:pointer;border:0}
             </div>
             <div class="upload-meta">
               <div class="upload-title" id="uploadTitle">Tap to choose shop image or logo</div>
-              <div class="upload-sub" id="uploadSub">JPG, PNG or WEBP. WhatsApp opens with all text filled so you can attach this image directly.</div>
+              <div class="upload-sub" id="uploadSub">JPG, PNG or WEBP. Automatically hosted &amp; included in your WhatsApp registration message.</div>
             </div>
           </label>
           <input id="shopImageInput" type="file" accept="image/*">
@@ -533,17 +562,19 @@ button{font:inherit;cursor:pointer;border:0}
       <div class="success-icon">✓</div>
       <h2>Thank you for registering!</h2>
       <p>
-        Your shop registration details have been prepared and opened in WhatsApp.
+        Your shop details and photo link have been prepared for WhatsApp.
         <strong>Registration will take 24 hours.</strong> After verification, you can log in using your registered <strong>mobile number and mail id</strong>.
       </p>
 
-      <div class="attach-reminder" id="attachReminder" hidden>
-        <strong>Image reminder:</strong> Please attach your selected shop photo (<span id="reminderFileName"></span>) in the WhatsApp chat before hitting Send.
+      <div class="photo-preview-card" id="photoStatusCard">
+        <img id="successThumb" alt="Uploaded shop photo">
+        <div id="photoStatusText"></div>
       </div>
 
       <div class="summary-box" id="summaryBox"></div>
 
-      <button class="primary" type="button" id="openWaAgainBtn">Open WhatsApp Again</button>
+      <button class="primary" type="button" id="openWaAgainBtn">Send Message on WhatsApp</button>
+      <button class="accent-btn" type="button" id="shareFileBtn" hidden>📎 Share Photo File Directly to WhatsApp</button>
       <a class="secondary-link" href="login.html">Go to Login Page</a>
     </div>
   </section>
@@ -551,10 +582,16 @@ button{font:inherit;cursor:pointer;border:0}
 
 <script>
 const ADMIN_WHATSAPP = "919090303256"; // +91 9090303256
-const $ = id => document.getElementById(id);
 
+// 1. Get a free API key at https://api.imgbb.com/ and paste it here so the image uploads automatically
+//    and its direct photo link is included in the WhatsApp message!
+const IMGBB_API_KEY = "95d73fa4e36aa0ac82361fc9fa273369";
+
+const $ = id => document.getElementById(id);
 let selectedFile = null;
+let previewDataUrl = "";
 let lastWaUrl = "";
+let lastMessageText = "";
 
 // Theme initialization & toggle (synced with login.html)
 function applyTheme(theme) {
@@ -572,7 +609,7 @@ $("themeBtn").onclick = () => {
   applyTheme(next);
 };
 
-// Image preview handler
+// Image selection & preview
 $("shopImageInput").addEventListener("change", e => {
   const file = e.target.files[0];
   if (!file) return;
@@ -580,16 +617,17 @@ $("shopImageInput").addEventListener("change", e => {
 
   const reader = new FileReader();
   reader.onload = ev => {
+    previewDataUrl = ev.target.result;
     $("thumbPlaceholder").hidden = true;
-    $("thumbImg").src = ev.target.result;
+    $("thumbImg").src = previewDataUrl;
     $("thumbImg").hidden = false;
   };
   reader.readAsDataURL(file);
 
   const kb = Math.max(1, Math.round(file.size / 1024));
   $("uploadTitle").textContent = file.name;
-  $("uploadSub").textContent = `Selected (${kb} KB) — ready to attach in WhatsApp.`;
-  $("fileNote").textContent = "Note: WhatsApp Web/App links cannot auto-attach local files. After WhatsApp opens, please attach this photo in the chat.";
+  $("uploadSub").textContent = `Selected (${kb} KB) — ready to send with your details.`;
+  $("fileNote").textContent = "✓ Photo selected and ready.";
   $("fileNote").hidden = false;
 });
 
@@ -597,7 +635,50 @@ function showError(text) {
   $("msg").textContent = text;
 }
 
-$("regForm").onsubmit = e => {
+// Compress image slightly on client so upload is fast even on slow 4G/5G
+function compressImage(file, maxWidth = 1280, quality = 0.82) {
+  return new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxWidth / img.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const dataUrl = canvas.toDataURL("image/jpeg", quality);
+      resolve(dataUrl.split(",")[1]); // return pure base64
+    };
+    img.onerror = () => {
+      // Fallback: raw base64
+      resolve(previewDataUrl.split(",")[1]);
+    };
+    img.src = previewDataUrl;
+  });
+}
+
+// Upload photo to ImgBB and return direct public URL
+async function uploadPhotoToHost(file) {
+  if (!IMGBB_API_KEY || IMGBB_API_KEY.startsWith("PASTE_")) {
+    return null;
+  }
+  const base64 = await compressImage(file);
+  const form = new FormData();
+  form.append("image", base64);
+  form.append("name", file.name.replace(/\.[^.]+$/, ""));
+
+  const res = await fetch(`https://api.imgbb.com/1/upload?key=${encodeURIComponent(IMGBB_API_KEY)}`, {
+    method: "POST",
+    body: form
+  });
+  const json = await res.json();
+  if (json && json.success && json.data) {
+    return json.data.display_url || json.data.url;
+  }
+  return null;
+}
+
+$("regForm").onsubmit = async e => {
   e.preventDefault();
   showError("");
 
@@ -618,6 +699,21 @@ $("regForm").onsubmit = e => {
     return showError("Please select your shop image or logo.");
   }
 
+  const btn = $("submitBtn");
+  const origLabel = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "Uploading photo & preparing WhatsApp…";
+
+  let hostedImageUrl = null;
+  try {
+    hostedImageUrl = await uploadPhotoToHost(selectedFile);
+  } catch (err) {
+    hostedImageUrl = null;
+  }
+
+  btn.disabled = false;
+  btn.textContent = origLabel;
+
   const messageLines = [
     "*New Shop Registration — dukan.com*",
     "",
@@ -629,30 +725,40 @@ $("regForm").onsubmit = e => {
     `*Area / Pincode:* ${pincode}`,
     `*Address:* ${address}`,
     `*Product Sheet Link:* ${sheetLink || "Not provided (please help set up)"}`,
-    `*Shop Image File:* ${selectedFile.name} (attaching below)`,
+    hostedImageUrl
+      ? `*Shop Photo Link:* ${hostedImageUrl}`
+      : `*Shop Photo:* ${selectedFile.name} (sending image file next)`,
     `*Notes / Timings:* ${notes || "None"}`,
     "",
     "Please verify and register my shop on dukan.com."
   ];
 
-  const encoded = encodeURIComponent(messageLines.join("\n"));
-  lastWaUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encoded}`;
+  lastMessageText = messageLines.join("\n");
+  lastWaUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(lastMessageText)}`;
 
-  // Open WhatsApp in a new tab/app
-  window.open(lastWaUrl, "_blank", "noopener,noreferrer");
+  // Open WhatsApp with full details + direct photo URL
+  window.location.href = lastWaUrl;
 
-  // Show greeting message & summary
+  // Populate greeting view
+  $("successThumb").src = previewDataUrl;
+  if (hostedImageUrl) {
+    $("photoStatusText").innerHTML = `<strong>Photo uploaded &amp; attached as link!</strong><br>Your photo link was included in the WhatsApp message so our team receives it immediately.`;
+  } else {
+    $("photoStatusText").innerHTML = `<strong>Photo ready to share:</strong><br>Tap <em>"Share Photo File Directly to WhatsApp"</em> below to send the actual image file (${escapeHtml(selectedFile.name)}) to WhatsApp.`;
+  }
+
   $("summaryBox").innerHTML = `
     <div><strong>Shop:</strong> ${escapeHtml(shopName)}</div>
     <div><strong>Owner:</strong> ${escapeHtml(ownerName)}</div>
     <div><strong>Mobile:</strong> +91 ${escapeHtml(phone)}</div>
     <div><strong>Mail ID:</strong> ${escapeHtml(email)}</div>
     <div><strong>Category:</strong> ${escapeHtml(category)}</div>
+    ${hostedImageUrl ? `<div><strong>Photo URL:</strong> <a href="${escapeHtml(hostedImageUrl)}" target="_blank" rel="noopener">View uploaded photo</a></div>` : ""}
   `;
 
-  if (selectedFile) {
-    $("reminderFileName").textContent = selectedFile.name;
-    $("attachReminder").hidden = false;
+  // Enable native mobile file sharing if supported (works on Android Chrome!)
+  if (navigator.canShare && navigator.canShare({ files: [selectedFile] })) {
+    $("shareFileBtn").hidden = false;
   }
 
   $("formView").hidden = true;
@@ -662,6 +768,20 @@ $("regForm").onsubmit = e => {
 
 $("openWaAgainBtn").onclick = () => {
   if (lastWaUrl) window.open(lastWaUrl, "_blank", "noopener,noreferrer");
+};
+
+// Native Android/iOS file share: sends the actual image file + text to WhatsApp
+$("shareFileBtn").onclick = async () => {
+  if (!selectedFile) return;
+  try {
+    await navigator.share({
+      files: [selectedFile],
+      title: "dukan.com Shop Registration",
+      text: lastMessageText
+    });
+  } catch (err) {
+    // User cancelled share sheet
+  }
 };
 
 function escapeHtml(str) {
