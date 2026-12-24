@@ -65,9 +65,7 @@ body{
   align-items:center;
   justify-content:space-between;
   margin-bottom:14px;
-  transition:max-width .2s ease;
 }
-.topbar.wide{max-width:1180px}
 .back-link{
   color:var(--muted);
   text-decoration:none;
@@ -285,11 +283,6 @@ button{font:inherit;cursor:pointer;border:0}
   padding:14px 18px;
   font-weight:700;
   font-size:.95rem;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
   transition:background .2s, transform .1s;
 }
 .primary:hover:not(:disabled){background:var(--green-hover)}
@@ -355,223 +348,15 @@ button:disabled{opacity:.55;cursor:not-allowed}
   font-weight:700;
   transition:background .2s, color .2s;
 }
-.register-btn:hover{background:var(--accent-soft)}
+.register-btn:hover{
+  background:var(--accent-soft);
+}
 .help-text{
   margin-top:14px;
   text-align:center;
   font-size:.78rem;
   color:var(--muted);
   line-height:1.5;
-}
-
-/* Dashboard View */
-.dash-shell{
-  width:100%;
-  max-width:880px;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:24px;
-  padding:32px;
-  box-shadow:var(--shadow);
-}
-.dash-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  flex-wrap:wrap;
-  padding-bottom:22px;
-  border-bottom:1px solid var(--border);
-}
-.shop-brand{
-  display:flex;
-  align-items:center;
-  gap:16px;
-}
-.shop-avatar{
-  width:68px;
-  height:68px;
-  border-radius:16px;
-  object-fit:cover;
-  border:1px solid var(--border);
-  background:var(--panel);
-  flex-shrink:0;
-}
-.shop-avatar-fallback{
-  width:68px;
-  height:68px;
-  border-radius:16px;
-  background:var(--accent-soft);
-  color:var(--accent);
-  border:1px solid var(--border);
-  display:grid;
-  place-items:center;
-  font:900 1.6rem 'Playfair Display',Georgia,serif;
-  flex-shrink:0;
-}
-.status-badge{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-size:.76rem;
-  font-weight:700;
-  padding:4px 11px;
-  border-radius:999px;
-  background:var(--accent-soft);
-  color:var(--accent);
-  text-transform:uppercase;
-  letter-spacing:.05em;
-  margin-top:6px;
-}
-.status-badge.active{
-  background:rgba(92,169,98,.18);
-  color:var(--green);
-}
-.status-badge.inactive{
-  background:rgba(224,122,122,.18);
-  color:var(--red);
-}
-.dash-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:14px;
-  margin:22px 0;
-}
-.info-card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:14px 16px;
-}
-.info-label{
-  font-size:.75rem;
-  color:var(--muted);
-  text-transform:uppercase;
-  letter-spacing:.06em;
-  margin-bottom:4px;
-}
-.info-val{
-  font-size:.92rem;
-  font-weight:600;
-  word-break:break-word;
-}
-.dash-actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:8px;
-}
-.dash-actions .primary{margin-top:0}
-.dash-actions .register-btn{padding:14px 18px}
-.dash-sub-actions{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:18px;
-  padding-top:16px;
-  border-top:1px solid var(--border);
-  flex-wrap:wrap;
-  gap:10px;
-}
-.logout-btn{
-  background:transparent;
-  color:var(--red);
-  border:1px solid var(--border);
-  border-radius:999px;
-  padding:8px 16px;
-  font-size:.84rem;
-  font-weight:600;
-  transition:border-color .2s, background .2s;
-}
-.logout-btn:hover{
-  border-color:var(--red);
-  background:rgba(224,122,122,.1);
-}
-.sheet-note{
-  margin-top:12px;
-  font-size:.82rem;
-  color:var(--red);
-  line-height:1.45;
-}
-
-/* Embedded Google Sheet Iframe Editor View */
-.sheet-shell{
-  width:100%;
-  max-width:1180px;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:24px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-  display:flex;
-  flex-direction:column;
-}
-.sheet-toolbar{
-  background:var(--panel);
-  border-bottom:1px solid var(--border);
-  padding:14px 20px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.sheet-title-wrap{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-.sheet-title-wrap h2{
-  font:900 1.2rem 'Playfair Display',Georgia,serif;
-}
-.toolbar-btn{
-  background:transparent;
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:999px;
-  padding:8px 14px;
-  font-size:.83rem;
-  font-weight:600;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  transition:border-color .2s, background .2s;
-}
-.toolbar-btn:hover{
-  border-color:var(--accent);
-  background:var(--accent-soft);
-}
-.toolbar-btn.accent{
-  background:var(--green);
-  color:var(--on-green);
-  border-color:var(--green);
-}
-.toolbar-btn.accent:hover{
-  background:var(--green-hover);
-  border-color:var(--green-hover);
-}
-.sheet-tip{
-  padding:10px 20px;
-  font-size:.8rem;
-  color:var(--muted);
-  background:var(--field);
-  border-bottom:1px solid var(--border);
-  line-height:1.45;
-}
-.sheet-frame-wrap{
-  width:100%;
-  height:72dvh;
-  min-height:480px;
-  background:#fff;
-  position:relative;
-}
-.sheet-frame{
-  width:100%;
-  height:100%;
-  border:0;
-  display:block;
 }
 
 input:focus-visible,button:focus-visible,a:focus-visible{
@@ -581,7 +366,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{
 [hidden]{display:none!important}
 
 @media (max-width:740px){
-  body{padding:12px}
+  body{padding:14px}
   .shell{grid-template-columns:1fr;border-radius:20px}
   .aside{
     padding:24px 22px;
@@ -592,22 +377,18 @@ input:focus-visible,button:focus-visible,a:focus-visible{
   .aside h2{font-size:1.28rem;margin:12px 0 6px}
   .features{margin-top:14px;gap:10px}
   .form-pane{padding:26px 22px}
-  .dash-shell{padding:20px}
-  .dash-grid,.dash-actions{grid-template-columns:1fr}
-  .sheet-toolbar{padding:12px 14px}
-  .sheet-frame-wrap{height:76dvh;min-height:420px}
 }
 </style>
 </head>
 <body>
 
-<div class="topbar" id="topbar">
+<div class="topbar">
   <a class="back-link" href="index.html">← Back to dukan.com</a>
   <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme">☀ Light</button>
 </div>
 
-<!-- LOGIN VIEW -->
-<main class="shell" id="loginView">
+<main class="shell">
+  <!-- Left Information Panel -->
   <aside class="aside">
     <div>
       <a class="logo" href="index.html">dukan.com</a>
@@ -636,6 +417,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{
     </div>
   </aside>
 
+  <!-- Right Form Panel -->
   <section class="form-pane">
     <div class="steps" aria-label="Login progress">
       <span class="step active" id="step1"><span class="step-num">1</span>Details</span>
@@ -674,6 +456,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{
     <p id="msg" role="status" aria-live="polite"></p>
 
     <div class="divider">New to dukan.com?</div>
+    <!-- Update href if your registration page uses a different filename/URL -->
     <a class="register-btn" href="register.html">Register your shop →</a>
 
     <p class="help-text">
@@ -682,90 +465,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{
   </section>
 </main>
 
-<!-- DASHBOARD VIEW -->
-<main class="dash-shell" id="dashboardView" hidden>
-  <header class="dash-header">
-    <div class="shop-brand">
-      <img id="dashImg" class="shop-avatar" alt="Shop image" hidden>
-      <div id="dashImgFallback" class="shop-avatar-fallback" aria-hidden="true">D</div>
-      <div>
-        <h1 id="dashShopName">Your Shop</h1>
-        <p class="hint" id="dashOwner" style="margin:0"></p>
-        <span class="status-badge" id="dashStatus">Active</span>
-      </div>
-    </div>
-    <div style="text-align:right">
-      <div class="info-label">Shop ID</div>
-      <div class="info-val" id="dashShopId">—</div>
-    </div>
-  </header>
-
-  <section class="dash-grid">
-    <div class="info-card">
-      <div class="info-label">WhatsApp / Mobile</div>
-      <div class="info-val" id="dashPhone">—</div>
-    </div>
-    <div class="info-card">
-      <div class="info-label">Registered Mail ID</div>
-      <div class="info-val" id="dashEmail">—</div>
-    </div>
-    <div class="info-card" style="grid-column:1 / -1">
-      <div class="info-label">Shop Address</div>
-      <div class="info-val" id="dashAddress">—</div>
-    </div>
-  </section>
-
-  <div class="dash-actions">
-    <button type="button" class="primary" id="editProductsBtn">
-      ✏️ Edit Products
-    </button>
-    <a class="register-btn" href="index.html?page=dashboard">
-      Open Main Dashboard →
-    </a>
-  </div>
-  <p class="sheet-note" id="sheetMissingMsg" hidden>
-    No Google Sheet link was found for this shop yet. Make sure your Apps Script returns the sheet URL (Column F / edit link) inside <code>shop</code>.
-  </p>
-
-  <footer class="dash-sub-actions">
-    <a class="back-link" href="index.html">← Browse dukan.com</a>
-    <button type="button" class="logout-btn" id="logoutBtn">Log out</button>
-  </footer>
-</main>
-
-<!-- GOOGLE SHEET IFRAME EDITOR VIEW -->
-<main class="sheet-shell" id="sheetEditorView" hidden>
-  <header class="sheet-toolbar">
-    <div class="sheet-title-wrap">
-      <button type="button" class="toolbar-btn" id="backToDashBtn">← Back to Dashboard</button>
-      <h2 id="sheetShopTitle">Edit Products</h2>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="toolbar-btn accent" id="openNewTabBtn" href="#" target="_blank" rel="noopener noreferrer">
-        Open in Google Sheets ↗
-      </a>
-    </div>
-  </header>
-  <div class="sheet-tip" id="sheetTip">
-    Edit your product names, prices, stock status, or image URLs directly below. Changes save automatically in Google Sheets. If Google blocks editing inside this frame, click <strong>Open in Google Sheets ↗</strong>.
-  </div>
-  <div class="sheet-frame-wrap">
-    <iframe
-      id="sheetIframe"
-      class="sheet-frame"
-      title="Product Sheet Editor"
-      allow="clipboard-read; clipboard-write"
-      referrerpolicy="no-referrer-when-downgrade"
-    ></iframe>
-  </div>
-</main>
-
 <script>
 // Paste your Apps Script web app URL (ends with /exec) here
 const API_URL = "https://script.google.com/macros/s/AKfycbw6kWwg_E2y1Wb1WRx19JC_-nh18rZhigI7njcbaJ2ybFrrEjmhFS9jz494CUloCwQAnQ/exec";
 
 const $ = id => document.getElementById(id);
-let creds = null, timer = null, currentShop = null, currentRawSheetUrl = "";
+let creds = null, timer = null;
 
 // Theme initialization & toggle
 function applyTheme(theme) {
@@ -799,154 +504,9 @@ function show(text, type = "") {
   $("msg").className = type;
 }
 
-// Extract the shop's Google Sheet URL from common keys returned by Apps Script
-function getSheetUrl(shop) {
-  if (!shop || typeof shop !== "object") return "";
-  const candidates = [
-    shop.editSheetLink,
-    shop.productEditLink,
-    shop.productSheetLink,
-    shop["Product Sheet Link"],
-    shop.product_sheet_link,
-    shop.productSheet,
-    shop.sheetLink,
-    shop.sheet_link,
-    shop.sheetUrl,
-    shop.sheet_url,
-    shop.productsLink,
-    shop.products_link,
-    shop.csvLink,
-    shop.colF,
-    shop.columnF
-  ];
-  for (const val of candidates) {
-    if (typeof val === "string" && val.trim().startsWith("http")) {
-      return val.trim();
-    }
-  }
-  return "";
-}
-
-// Prepare URL for iframe embedding
-function toIframeUrl(url) {
-  if (!url) return "";
-  // Normal Google Sheet /edit URL: add rm=minimal for a cleaner embedded editor
-  if (url.includes("docs.google.com/spreadsheets/d/") && !url.includes("/d/e/")) {
-    const clean = url.split("#")[0];
-    if (clean.includes("/edit")) {
-      return clean + (clean.includes("?") ? "&" : "?") + "rm=minimal";
-    }
-    const match = clean.match(/(https:\/\/docs\.google\.com\/spreadsheets\/d\/[^/]+)/);
-    if (match) return match[1] + "/edit?rm=minimal";
-  }
-  // Published /d/e/.../pub?output=csv link: convert to pubhtml so it displays inside iframe instead of downloading
-  if (url.includes("/pub") && url.includes("output=csv")) {
-    return url.replace("output=csv", "widget=true&headers=false");
-  }
-  return url;
-}
-
-function openSheetEditor() {
-  if (!currentRawSheetUrl) return;
-  const shopName = currentShop?.shopName || currentShop?.["Shop Name"] || currentShop?.name || "Your Shop";
-  $("sheetShopTitle").textContent = `${shopName} — Edit Products`;
-  $("openNewTabBtn").href = currentRawSheetUrl;
-  $("sheetIframe").src = toIframeUrl(currentRawSheetUrl);
-
-  const isCsv = currentRawSheetUrl.includes("output=csv") || currentRawSheetUrl.includes("/d/e/");
-  $("sheetTip").innerHTML = isCsv
-    ? `This link is a <strong>published (read-only)</strong> sheet link, so it can only be viewed here. To let owners edit directly in this iframe, store the sheet’s regular <code>/edit</code> link (with Editor sharing) in your master sheet.`
-    : `Edit your product names, prices, stock status, or image URLs directly below. Changes save automatically in Google Sheets. If Google blocks editing inside this frame, click <strong>Open in Google Sheets ↗</strong>.`;
-
-  $("topbar").classList.add("wide");
-  $("loginView").hidden = true;
-  $("dashboardView").hidden = true;
-  $("sheetEditorView").hidden = false;
-}
-
-function renderDashboard(shop) {
-  currentShop = shop;
-  currentRawSheetUrl = getSheetUrl(shop);
-
-  const name = shop.shopName || shop["Shop Name"] || shop.name || "Your Shop";
-  const owner = shop.ownerName || shop["Owner Name"] || shop.owner || "";
-  const shopId = shop.shopId || shop.ShopID || shop.id || "—";
-  const phone = shop.whatsapp || shop.Whatsapp || shop.phone || "—";
-  const email = shop.email || shop["Mail id"] || shop.mailId || "—";
-  const address = shop.address || shop.Address || "—";
-  const status = String(shop.status || shop.Status || "Active").trim();
-  const imgUrl = shop.shopImage || shop.image || shop.imageUrl || "";
-
-  $("dashShopName").textContent = name;
-  $("dashOwner").textContent = owner ? `Owner: ${owner}` : "";
-  $("dashShopId").textContent = shopId;
-  $("dashPhone").textContent = phone;
-  $("dashEmail").textContent = email;
-  $("dashAddress").textContent = address;
-
-  const badge = $("dashStatus");
-  badge.textContent = status;
-  badge.className = "status-badge";
-  if (/^ac/i.test(status)) badge.classList.add("active");
-  else if (/^de|inact/i.test(status)) badge.classList.add("inactive");
-
-  const img = $("dashImg");
-  const fallback = $("dashImgFallback");
-  fallback.textContent = (name.trim()[0] || "D").toUpperCase();
-  if (imgUrl && imgUrl.startsWith("http")) {
-    img.src = imgUrl;
-    img.hidden = false;
-    fallback.hidden = true;
-    img.onerror = () => { img.hidden = true; fallback.hidden = false; };
-  } else {
-    img.hidden = true;
-    fallback.hidden = false;
-  }
-
-  const editBtn = $("editProductsBtn");
-  const missingMsg = $("sheetMissingMsg");
-  if (currentRawSheetUrl) {
-    editBtn.disabled = false;
-    missingMsg.hidden = true;
-  } else {
-    editBtn.disabled = true;
-    missingMsg.hidden = false;
-  }
-
-  $("topbar").classList.remove("wide");
-  $("sheetIframe").src = "";
-  $("sheetEditorView").hidden = true;
-  $("loginView").hidden = true;
-  $("dashboardView").hidden = false;
-}
-
-function showLoginView() {
-  currentShop = null;
-  currentRawSheetUrl = "";
-  $("topbar").classList.remove("wide");
-  $("sheetIframe").src = "";
-  $("sheetEditorView").hidden = true;
-  $("dashboardView").hidden = true;
-  $("loginView").hidden = false;
-  clearInterval(timer);
-  $("otpForm").hidden = true;
-  $("sendForm").hidden = false;
-  setStep(1);
-  $("hint").textContent = "Enter the mobile number and mail id registered for your shop.";
-  show("");
-}
-
-// Restore logged-in session if present
-try {
-  const saved = localStorage.getItem("dukan_logged_in_shop");
-  if (saved) {
-    const parsed = JSON.parse(saved);
-    if (parsed && typeof parsed === "object") renderDashboard(parsed);
-  }
-} catch (e) {}
-
 async function api(data) {
   if (!API_URL.startsWith("https://")) throw new Error("Setup needed: add your web app URL in login.html.");
+  // text/plain avoids a CORS preflight, which Apps Script cannot answer
   const res = await fetch(API_URL, {
     method: "POST",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -1012,7 +572,7 @@ $("otpForm").onsubmit = e => {
   run($("verifyBtn"), "Checking…", async () => {
     const out = await api({ action: "verify", otp, ...creds });
     localStorage.setItem("dukan_logged_in_shop", JSON.stringify(out.shop));
-    renderDashboard(out.shop);
+    location.replace("index.html?page=dashboard");
   });
 };
 
@@ -1022,12 +582,13 @@ $("resendBtn").onclick = async () => {
   catch (e) { show(e.message, "error"); $("resendBtn").disabled = false; }
 };
 
-$("editProductsBtn").onclick = openSheetEditor;
-$("backToDashBtn").onclick = () => renderDashboard(currentShop);
-$("changeBtn").onclick = showLoginView;
-$("logoutBtn").onclick = () => {
-  localStorage.removeItem("dukan_logged_in_shop");
-  showLoginView();
+$("changeBtn").onclick = () => {
+  clearInterval(timer);
+  $("otpForm").hidden = true;
+  $("sendForm").hidden = false;
+  setStep(1);
+  $("hint").textContent = "Enter the mobile number and mail id registered for your shop.";
+  show("");
 };
 </script>
 </body>
