@@ -3,593 +3,225 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop owner login — dukan.com</title>
-<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAMAAACdt4HsAAABgFBMVEX+/v79xBQEVRoNZiQSeiQAShMFZhgGdhcHWCLyvA2XuKEXhCaNuJWtybLK3M799NTl6+gxc0YFJ1DV5td6jKOWobQAGkav0rT9yi8nhTbYtBdviBpnqXGTlRY4iEeNwpT82Wz85JT96asNgRw3U3Vjd5FHmlN3pYmbxaL+1FAVNVxOdhdapmW0pBUADj0saixRaIdIi1Z5tYGHq42+18LHqhAvaR0AED4qSGwmeTZDW3tvsnmKma787sMATiA4kkVGdCFBek9bmmdNoldsmXWFiw+0vMg1dR11hp53kBq8ws3e5uH/0jMgPmRcco9ThBtWimN8kqytmwahu6bDydLR2Ob3zlAcPmUeakEvbUAwkT1AX4RFbxpMYH5Lgz90hiCAj6SfoRm7v32uuojbtiPSv1TO1LL83of/8J0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABHfKobAAAAgHRSTlP///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGPW/VkAAAQxSURBVHja7VcHc+I4GJVtLJnYxsYEG4MphkAoIZRAQoBs+l6SLbf9eq///xfcJ8mmhcya3NzM7cx+wzB8st/T09OnAkKf4xOMRP3x2JTu1VwSeyy8WIsRQmIx93HwukvBEORxBF4AB4JCJIC5gseADAj2IgnGhZ6nOWGqA5ioLiPAxUh+E0wjdpFi6SmJkdpeMAYz0hB6TDDQ6JA4RCX9fuChF9F0zPUSPECoT0hRC018FtF2l9pWqBEMpl/iuh5aqEedtwGVgGuaixPI7acYXo0RbYPKwQDCpwlXQ31wUYXeiapvUjuOi8ECdwCgCYYiJm5/0/LT9wqFYyp64nmT4uC/X+nm1kpo2uwHjYUn6wmSsjgLmcdSFibw6a3D74oSRDYOIeQVFmfCYpajmZClb4lrptMRJYyVW4FFS2F95XjWpokiHvIsp1CG+5YeYyDAWfZOHHOx1xwyDMQHD6kELK2uqQsm4MslhJznaZbpEZ8E6S2TsGLDFsWHAoT8E87Q5mmcZ0pLmEtYsSEl0QFIgQChtaRZEA6DPL7gggSLZB4FLmC5x3sEcvgcugOC4zleY3jpi+D9Nh+ziOOhIl4D4awIOT6Ii9lhg1mD9Ev4nFugBPM2IwgnktcCMISHVI8TkPiyBUqoKGScj4lLwFJAEOMEs/c7HC+fzQhkPiglJLjlEkIfC5xAHHKLGprMSld+2wg0/QlY2pD0g4ZDThBWk8P2cAl6hOdxwUA9umDkK3TCGuJlpNGlJCsp1GBvXMsKRYi7s3XQOy5oSVH+rZTJlAxoOEh2zumaNaChcUK3yFedb65ofz40+JIsbl0AZGU1i3LULU8SxdSa7WCFIN19WTUfJEh8nKBqW0c//xsCZCaao2l6HtO7jQiol2PL3t8/2t+nX0e2/SISgVFqZDJsKztBU3u8PYuxVY2owDBOyuWyX4ZFYnfnN46u/XRDDyB2rK++2349fQ0CdqxRVBON0gc2hhJCN/Zo3O12qxAju7pIAKd8Qit4DygwDBiCDzbezVHj+QiAQNG8GI55iY9WYtPa4TGymkt1AGgoxnk9GobxIxbvE1StZtOCgO/tBQK5U0dm/bLCb2z+80yw12Uapb/KxnI1pZ+apvksfbdY1a/epvRLFU58TvDHmzyNdnuYZcs9U/LnJDeW9Q6hl1bz/eKFe+KSiqpWCL8xHCSTX0sKPz87Zz/lh3ACPi8FSnbsozRCL+wFC51ahagqCKgNlgpf167OJXoQi0onByyUBKH33Rt4+u6H6Qx+SihcJd/CPdRZc6O/SjIxSqd1PQRT/GVLErUArsJu4qjrr72mvnvOSaTvc2+ymcbfIUnKq1RUhq/BBO5VyOTh20pIAiNqXbd//+DDxpa6rIBxEJUi7X42Cw+THEDs0jj4teQzV1NOsVjUaP0UNfjhfP4L+P+IfwD1PGuPLZ2mkQAAAABJRU5ErkJggg==" />
+<title>Owner Dashboard — dukan.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0f0d;
-  --bg-glow:rgba(92,169,98,.08);
   --card:#14211b;
   --panel:#0f1914;
   --field:#101814;
   --accent:#e5ad53;
   --accent-soft:rgba(229,173,83,.14);
   --green:#5ca962;
-  --green-hover:#6cbb72;
   --on-green:#0a0f0d;
   --red:#e07a7a;
   --text:#f1f5f3;
   --muted:#92aba0;
   --border:#263f33;
-  --shadow:0 24px 60px rgba(0,0,0,.45);
 }
 [data-theme="light"]{
   --bg:#f2f6f3;
-  --bg-glow:rgba(45,122,62,.07);
   --card:#ffffff;
   --panel:#e9f1eb;
   --field:#f6faf7;
   --accent:#965d0d;
   --accent-soft:rgba(150,93,13,.1);
   --green:#2d7a3e;
-  --green-hover:#256633;
   --on-green:#ffffff;
   --red:#b83232;
   --text:#132119;
   --muted:#4d6357;
   --border:#c4d6ca;
-  --shadow:0 20px 50px rgba(19,33,25,.09);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{
   font-family:'Syne',system-ui,sans-serif;
-  background:radial-gradient(circle at 15% 15%, var(--bg-glow), transparent 45%),
-             radial-gradient(circle at 85% 85%, var(--accent-soft), transparent 40%),
-             var(--bg);
+  background:var(--bg);
   color:var(--text);
   min-height:100dvh;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
+  padding:16px;
 }
-
+.wrap{max-width:960px;margin:0 auto}
 .topbar{
-  width:100%;
-  max-width:880px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:14px;
-}
-.back-link{
-  color:var(--muted);
-  text-decoration:none;
-  font-size:.86rem;
-  font-weight:600;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  transition:color .2s;
-}
-.back-link:hover{color:var(--accent)}
-.theme-btn{
-  background:var(--card);
-  color:var(--text);
-  border:1px solid var(--border);
-  border-radius:999px;
-  padding:7px 14px;
-  font-size:.82rem;
-  font-weight:600;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  transition:border-color .2s;
-}
-.theme-btn:hover{border-color:var(--accent)}
-
-.shell{
-  width:100%;
-  max-width:880px;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:24px;
-  overflow:hidden;
-  box-shadow:var(--shadow);
-  display:grid;
-  grid-template-columns:1fr 1.08fr;
-}
-
-/* Left Info Panel */
-.aside{
-  background:var(--panel);
-  padding:38px 32px;
-  border-right:1px solid var(--border);
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:28px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:16px;flex-wrap:wrap;
 }
 .logo{
-  font:900 1.65rem 'Playfair Display',Georgia,serif;
-  color:var(--accent);
-  text-decoration:none;
-  letter-spacing:-.02em;
-  display:inline-block;
+  font:900 1.45rem 'Playfair Display',Georgia,serif;
+  color:var(--accent);text-decoration:none;
 }
-.aside h2{
-  font:900 1.55rem/1.25 'Playfair Display',Georgia,serif;
-  margin:18px 0 10px;
+.top-actions{display:flex;gap:8px;align-items:center}
+.btn{
+  font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+  border-radius:12px;padding:10px 14px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;
 }
-.aside-desc{
-  color:var(--muted);
-  font-size:.9rem;
-  line-height:1.6;
+.btn.primary{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.btn.danger{color:var(--red);border-color:rgba(224,122,122,.4)}
+.hero{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:22px 18px;text-align:center;margin-bottom:16px;
 }
-.features{
-  list-style:none;
-  margin-top:24px;
-  display:grid;
-  gap:14px;
+.badge{
+  display:inline-block;background:rgba(92,169,98,.16);color:var(--green);
+  border:1px solid rgba(92,169,98,.35);border-radius:999px;
+  padding:4px 12px;font-size:.72rem;font-weight:700;letter-spacing:.04em;
+  margin-bottom:10px;
 }
-.features li{
-  display:flex;
-  align-items:flex-start;
-  gap:11px;
-  font-size:.87rem;
-  line-height:1.45;
-  color:var(--text);
-}
-.feat-icon{
-  width:26px;
-  height:26px;
-  border-radius:8px;
-  background:var(--accent-soft);
-  color:var(--accent);
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  font-size:.85rem;
-}
-.trust-note{
-  border-top:1px solid var(--border);
-  padding-top:16px;
-  font-size:.8rem;
-  color:var(--muted);
-  display:flex;
-  align-items:center;
-  gap:8px;
+.hero h1{font:900 1.65rem 'Playfair Display',Georgia,serif;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;font-size:.8rem;color:var(--muted)}
+.pill{background:var(--panel);border:1px solid var(--border);border-radius:999px;padding:4px 10px}
+
+/* Action buttons row */
+.action-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:10px;margin-bottom:16px;
 }
 
-/* Right Login Form */
-.form-pane{
-  padding:38px 34px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
+/* Embedded Sheet Iframe Section */
+.sheet-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  overflow:hidden;margin-bottom:16px;
 }
-.steps{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin-bottom:20px;
-  font-size:.78rem;
-  font-weight:700;
-  color:var(--muted);
+.sheet-head{
+  padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-.step{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
+.sheet-head h2{font:900 1.15rem 'Playfair Display',Georgia,serif}
+.sheet-hint{
+  font-size:.78rem;color:var(--muted);padding:10px 16px;
+  border-bottom:1px solid var(--border);background:var(--field);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-.step-num{
-  width:22px;
-  height:22px;
-  border-radius:50%;
-  border:1px solid var(--border);
-  display:grid;
-  place-items:center;
-  font-size:.72rem;
+.iframe-wrap{
+  width:100%;height:70vh;min-height:460px;background:#fff;position:relative;
 }
-.step.active{color:var(--accent)}
-.step.active .step-num{
-  background:var(--accent);
-  color:#0a0f0d;
-  border-color:var(--accent);
+.iframe-wrap iframe{
+  width:100%;height:100%;border:0;display:block;
 }
-.step.done{color:var(--green)}
-.step.done .step-num{
-  background:var(--green);
-  color:var(--on-green);
-  border-color:var(--green);
-}
-.step-line{
-  flex:1;
-  max-width:34px;
-  height:1px;
-  background:var(--border);
-}
-
-h1{
-  font:900 1.7rem/1.2 'Playfair Display',Georgia,serif;
-  margin-bottom:6px;
-}
-.hint{
-  color:var(--muted);
-  font-size:.88rem;
-  line-height:1.5;
-  margin-bottom:6px;
-}
-
-label{
-  display:block;
-  font-size:.83rem;
-  font-weight:600;
-  margin:16px 0 6px;
-}
-.input-wrap{
-  position:relative;
-  display:flex;
-  align-items:center;
-}
-.prefix{
-  position:absolute;
-  left:13px;
-  color:var(--muted);
-  font-size:.92rem;
-  font-weight:600;
-  pointer-events:none;
-  border-right:1px solid var(--border);
-  padding-right:9px;
-}
-input{
-  width:100%;
-  background:var(--field);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:13px 14px;
-  color:var(--text);
-  font:inherit;
-  font-size:16px;
-  transition:border-color .2s, box-shadow .2s;
-}
-input.with-prefix{padding-left:62px}
-input::placeholder{color:var(--muted);opacity:.7}
-input:focus{
-  border-color:var(--accent);
-  box-shadow:0 0 0 3px var(--accent-soft);
-  outline:none;
-}
-#otp{
-  font-size:1.65rem;
-  font-weight:700;
-  letter-spacing:.48em;
-  text-align:center;
-  padding-left:20px;
-}
-
-button{font:inherit;cursor:pointer;border:0}
-.primary{
-  width:100%;
-  margin-top:22px;
-  background:var(--green);
-  color:var(--on-green);
-  border-radius:30px;
-  padding:14px 18px;
-  font-weight:700;
-  font-size:.95rem;
-  transition:background .2s, transform .1s;
-}
-.primary:hover:not(:disabled){background:var(--green-hover)}
-.primary:active:not(:disabled){transform:scale(.99)}
-button:disabled{opacity:.55;cursor:not-allowed}
-
-.row{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:12px;
-  font-size:.84rem;
-}
-.link{
-  background:none;
-  color:var(--accent);
-  text-decoration:underline;
-  padding:6px 0;
-  font-weight:600;
-}
-
-#msg{
-  min-height:1.4em;
-  margin-top:14px;
-  text-align:center;
-  font-size:.86rem;
-  font-weight:500;
-  line-height:1.4;
-}
-#msg.error{color:var(--red)}
-#msg.ok{color:var(--green)}
-
-.divider{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  margin:22px 0 16px;
-  color:var(--muted);
-  font-size:.78rem;
-  text-transform:uppercase;
-  letter-spacing:.08em;
-}
-.divider::before,.divider::after{
-  content:"";
-  flex:1;
-  height:1px;
-  background:var(--border);
-}
-
-.register-btn{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:100%;
-  text-decoration:none;
-  background:transparent;
-  color:var(--accent);
-  border:1.5px solid var(--accent);
-  border-radius:30px;
-  padding:12px 18px;
-  font-size:.92rem;
-  font-weight:700;
-  transition:background .2s, color .2s;
-}
-.register-btn:hover{
-  background:var(--accent-soft);
-}
-.help-text{
-  margin-top:14px;
-  text-align:center;
-  font-size:.78rem;
-  color:var(--muted);
-  line-height:1.5;
-}
-
-input:focus-visible,button:focus-visible,a:focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:2px;
-}
-[hidden]{display:none!important}
-
-@media (max-width:740px){
-  body{padding:14px}
-  .shell{grid-template-columns:1fr;border-radius:20px}
-  .aside{
-    padding:24px 22px;
-    border-right:0;
-    border-bottom:1px solid var(--border);
-    gap:16px;
-  }
-  .aside h2{font-size:1.28rem;margin:12px 0 6px}
-  .features{margin-top:14px;gap:10px}
-  .form-pane{padding:26px 22px}
+.empty-state{
+  padding:32px 20px;text-align:center;color:var(--muted);font-size:.9rem;line-height:1.6;
 }
 </style>
 </head>
 <body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="logo" href="index.html">dukan.com</a>
+    <div class="top-actions">
+      <a class="btn" href="index.html">← All Shops</a>
+      <button type="button" class="btn danger" id="logoutBtn">Logout</button>
+    </div>
+  </div>
 
-<div class="topbar">
-  <a class="back-link" href="index.html">← Back to dukan.com</a>
-  <button type="button" class="theme-btn" id="themeBtn" aria-label="Toggle color theme">☀ Light</button>
+  <section class="hero">
+    <div class="badge">✓ OTP VERIFIED OWNER</div>
+    <h1 id="shopName">Your Shop</h1>
+    <div class="meta">
+      <span class="pill" id="ownerName">Owner</span>
+      <span class="pill" id="shopId">ID: -</span>
+      <span class="pill" id="shopPhone">Mobile: -</span>
+      <span class="pill" id="shopEmail">Mail: -</span>
+    </div>
+  </section>
+
+  <div class="action-grid">
+    <a class="btn primary" id="openSheetTab" href="#" target="_blank" rel="noopener">↗ Open Sheet Fullscreen</a>
+    <button type="button" class="btn" id="reloadSheetBtn">↻ Refresh Sheet Frame</button>
+    <a class="btn" id="viewStoreBtn" href="index.html">🏪 View Live Store</a>
+  </div>
+
+  <!-- DIRECT GOOGLE SHEET IFRAME EDITOR -->
+  <section class="sheet-card">
+    <div class="sheet-head">
+      <h2>Manage Products (Live Sheet Editor)</h2>
+      <span class="pill" style="color:var(--green)">Auto-saves to Google Sheets</span>
+    </div>
+    <div class="sheet-hint">
+      <span>Edit product names, prices, stock status, offers, or image URLs directly inside the sheet below.</span>
+      <span id="sheetStatus"></span>
+    </div>
+    <div class="iframe-wrap" id="iframeContainer">
+      <div class="empty-state" id="noSheetMsg" hidden>
+        No Product Sheet Link is linked to this shop yet.<br>
+        Please make sure your shop row in <strong>master sheet of Dukan.com</strong> has a valid <code>Product Sheet Link</code>.
+      </div>
+      <iframe id="productSheetFrame" title="Product Sheet Editor" allow="clipboard-read; clipboard-write" hidden></iframe>
+    </div>
+  </section>
 </div>
 
-<main class="shell">
-  <!-- Left Information Panel -->
-  <aside class="aside">
-    <div>
-      <a class="logo" href="index.html">dukan.com</a>
-      <h2>Manage your shop from one place.</h2>
-      <p class="aside-desc">Sign in securely with a one-time password sent to your registered email—no passwords to remember.</p>
-
-      <ul class="features">
-        <li>
-          <span class="feat-icon" aria-hidden="true">📦</span>
-          <span>Update products, stock levels, and daily prices in seconds.</span>
-        </li>
-        <li>
-          <span class="feat-icon" aria-hidden="true">🧾</span>
-          <span>Track customer orders and manage pickups or deliveries.</span>
-        </li>
-        <li>
-          <span class="feat-icon" aria-hidden="true">📊</span>
-          <span>View your shop profile, status, and sales summary anytime.</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="trust-note">
-      <span aria-hidden="true">🔒</span>
-      <span>Protected with 6-digit email OTP verification</span>
-    </div>
-  </aside>
-
-  <!-- Right Form Panel -->
-  <section class="form-pane">
-    <div class="steps" aria-label="Login progress">
-      <span class="step active" id="step1"><span class="step-num">1</span>Details</span>
-      <span class="step-line"></span>
-      <span class="step" id="step2"><span class="step-num">2</span>Verify OTP</span>
-    </div>
-
-    <h1>Shop owner login</h1>
-    <p class="hint" id="hint">Enter the mobile number and mail id registered for your shop.</p>
-
-    <form id="sendForm">
-      <label for="phone">Mobile number</label>
-      <div class="input-wrap">
-        <span class="prefix">+91</span>
-        <input id="phone" class="with-prefix" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10-digit number" required>
-      </div>
-
-      <label for="email">Registered mail id</label>
-      <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
-
-      <button class="primary" id="sendBtn" type="submit">Send OTP</button>
-    </form>
-
-    <form id="otpForm" hidden>
-      <label for="otp">6-digit OTP</label>
-      <input id="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="••••••" required>
-
-      <button class="primary" id="verifyBtn" type="submit">Verify and log in</button>
-
-      <div class="row">
-        <button type="button" class="link" id="changeBtn">← Change details</button>
-        <button type="button" class="link" id="resendBtn">Resend OTP</button>
-      </div>
-    </form>
-
-    <p id="msg" role="status" aria-live="polite"></p>
-
-    <div class="divider">New to dukan.com?</div>
-    <!-- Update href if your registration page uses a different filename/URL -->
-    <a class="register-btn" href="register.html">Register your shop →</a>
-
-    <p class="help-text">
-      Didn’t get the OTP? Check your Spam/Promotions folder and confirm your mail id matches your shop registration.
-    </p>
-  </section>
-</main>
-
 <script>
-// Paste your Apps Script web app URL (ends with /exec) here
-const API_URL = "https://script.google.com/macros/s/AKfycbw6kWwg_E2y1Wb1WRx19JC_-nh18rZhigI7njcbaJ2ybFrrEjmhFS9jz494CUloCwQAnQ/exec";
+try { document.documentElement.dataset.theme = localStorage.getItem("dukan_theme") || "dark"; } catch (e) {}
 
 const $ = id => document.getElementById(id);
-let creds = null, timer = null;
 
-// Theme initialization & toggle
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  $("themeBtn").textContent = theme === "light" ? "☾ Dark" : "☀ Light";
-  try { localStorage.setItem("dukan_theme", theme); } catch (e) {}
+// Convert any Google Sheet URL into an editable embedded iframe URL
+function toEditableEmbedUrl(rawUrl) {
+  if (!rawUrl || !rawUrl.includes("docs.google.com/spreadsheets")) return "";
+  // Extract the spreadsheet ID
+  const match = rawUrl.match(/\/d\/([a-zA-Z0-9-_]+)/);
+  if (!match) return rawUrl;
+  const sheetId = match[1];
+  // Check if a specific tab gid is present
+  const gidMatch = rawUrl.match(/[?#&]gid=([0-9]+)/);
+  const gidParam = gidMatch ? `&gid=${gidMatch[1]}` : "";
+  // rm=minimal hides Google's bulky top menu bar so it fits cleanly inside mobile dashboards
+  return `https://docs.google.com/spreadsheets/d/${sheetId}/edit?rm=minimal&embedded=true${gidParam}`;
 }
-try {
-  applyTheme(localStorage.getItem("dukan_theme") || "dark");
-} catch (e) {
-  applyTheme("dark");
-}
-$("themeBtn").onclick = () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(next);
-};
 
-function setStep(active) {
-  const s1 = $("step1"), s2 = $("step2");
-  if (active === 1) {
-    s1.className = "step active";
-    s2.className = "step";
+function loadDashboard() {
+  let shop = null;
+  try {
+    shop = JSON.parse(localStorage.getItem("dukan_logged_in_shop") || "null");
+  } catch (e) {}
+
+  if (!shop) {
+    location.replace("login.html");
+    return;
+  }
+
+  $("shopName").textContent = shop.shopName || shop["Shop Name"] || "My Shop";
+  $("ownerName").textContent = shop.ownerName || shop["Owner Name"] || "Owner";
+  $("shopId").textContent = `ID: ${shop.shopId || shop.ShopID || "-"}`;
+  $("shopPhone").textContent = shop.whatsapp || shop.Whatsapp || "-";
+  $("shopEmail").textContent = shop.email || shop["Mail id"] || "-";
+
+  // Read Product Sheet Link from any common key name returned by Code.gs
+  const sheetUrl = shop.productSheetLink || shop.sheetLink || shop["Product Sheet Link"] || "";
+  const embedUrl = toEditableEmbedUrl(sheetUrl);
+
+  if (embedUrl) {
+    $("openSheetTab").href = sheetUrl;
+    $("productSheetFrame").src = embedUrl;
+    $("productSheetFrame").hidden = false;
+    $("noSheetMsg").hidden = true;
+    $("sheetStatus").textContent = "Loaded";
   } else {
-    s1.className = "step done";
-    s2.className = "step active";
+    $("openSheetTab").style.display = "none";
+    $("productSheetFrame").hidden = true;
+    $("noSheetMsg").hidden = false;
+    $("sheetStatus").textContent = "Missing link";
   }
+
+  $("reloadSheetBtn").onclick = () => {
+    if (!embedUrl) return;
+    $("sheetStatus").textContent = "Refreshing…";
+    $("productSheetFrame").src = embedUrl;
+    setTimeout(() => { $("sheetStatus").textContent = "Loaded"; }, 1200);
+  };
 }
 
-function show(text, type = "") {
-  $("msg").textContent = text;
-  $("msg").className = type;
-}
-
-async function api(data) {
-  if (!API_URL.startsWith("https://")) throw new Error("Setup needed: add your web app URL in login.html.");
-  // text/plain avoids a CORS preflight, which Apps Script cannot answer
-  const res = await fetch(API_URL, {
-    method: "POST",
-    headers: { "Content-Type": "text/plain;charset=utf-8" },
-    body: JSON.stringify(data)
-  });
-  const out = await res.json();
-  if (!out.ok) throw new Error(out.message);
-  return out;
-}
-
-async function run(button, busyText, task) {
-  const label = button.textContent;
-  button.disabled = true;
-  button.textContent = busyText;
-  show("");
-  try { await task(); }
-  catch (e) {
-    show(e instanceof TypeError || e instanceof SyntaxError
-      ? "Could not reach the server. Check your internet and try again."
-      : e.message, "error");
-  }
-  button.textContent = label;
-  button.disabled = false;
-}
-
-function cooldown() {
-  let s = 60;
-  const b = $("resendBtn");
-  clearInterval(timer);
-  b.disabled = true;
-  b.textContent = `Resend in ${s}s`;
-  timer = setInterval(() => {
-    s--;
-    b.textContent = s > 0 ? `Resend in ${s}s` : "Resend OTP";
-    if (s <= 0) { b.disabled = false; clearInterval(timer); }
-  }, 1000);
-}
-
-async function sendOtp() {
-  const out = await api({ action: "send", ...creds });
-  $("sendForm").hidden = true;
-  $("otpForm").hidden = false;
-  setStep(2);
-  $("hint").textContent = `Enter the 6-digit OTP sent to ${creds.email}.`;
-  show(out.message, "ok");
-  $("otp").value = "";
-  $("otp").focus();
-  cooldown();
-}
-
-$("sendForm").onsubmit = e => {
-  e.preventDefault();
-  const phone = $("phone").value.replace(/\D/g, "").slice(-10);
-  if (phone.length !== 10) return show("Enter a valid 10-digit mobile number.", "error");
-  creds = { phone, email: $("email").value.trim().toLowerCase() };
-  run($("sendBtn"), "Sending…", sendOtp);
+$("logoutBtn").onclick = () => {
+  localStorage.removeItem("dukan_logged_in_shop");
+  location.replace("login.html");
 };
 
-$("otpForm").onsubmit = e => {
-  e.preventDefault();
-  const otp = $("otp").value.replace(/\D/g, "").trim();
-  if (otp.length !== 6) return show("Enter the 6-digit OTP.", "error");
-  run($("verifyBtn"), "Checking…", async () => {
-    const out = await api({ action: "verify", otp, ...creds });
-    localStorage.setItem("dukan_logged_in_shop", JSON.stringify(out.shop));
-    location.replace("index.html?page=dashboard");
-  });
-};
-
-$("resendBtn").onclick = async () => {
-  $("resendBtn").disabled = true;
-  try { await sendOtp(); }
-  catch (e) { show(e.message, "error"); $("resendBtn").disabled = false; }
-};
-
-$("changeBtn").onclick = () => {
-  clearInterval(timer);
-  $("otpForm").hidden = true;
-  $("sendForm").hidden = false;
-  setStep(1);
-  $("hint").textContent = "Enter the mobile number and mail id registered for your shop.";
-  show("");
-};
+loadDashboard();
 </script>
 </body>
 </html>
